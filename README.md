@@ -45,26 +45,33 @@ The parts I care about: grounding retrieval so it actually retrieves, keeping ag
 Most portfolios are a static page with the content hardcoded in JSX. This one is a **React front end over a real REST API**, with its own JWT-gated CMS — so updating a project or a certification is a form submission, not a commit and redeploy.
 
 ```mermaid
-flowchart LR
-    subgraph browser["🖥️ Browser — React 19 · Vite 8"]
-        UI["Public portfolio<br/>Hero · Projects · Experience · Skills"]
-        CMS["/admin-me<br/>JWT-gated CMS"]
-        FALLBACK[("Bundled static<br/>fallback content")]
+flowchart TB
+    subgraph deploy["🚀 Deploy"]
+        direction LR
+        CI["GitHub Actions<br/>lint · typecheck · build"] -->|"on push to main"| PAGES["GitHub Pages"]
     end
 
-    API["REST API<br/>FastAPI · JWT auth"]
-    LLM["Chat endpoint<br/>LLM answers"]
-    STORE[("Content store")]
-    RESEND["Resend<br/>contact email"]
-    MEDIUM["Medium"]
+    subgraph browser["🖥️ Browser — React 19 · Vite 8"]
+        direction LR
+        FALLBACK[("Bundled fallback<br/>content")] -.->|"cold start or API down"| UI["Public portfolio<br/>Hero · Work · Experience · Toolbox · About"]
+        UI --> GHOST["👻 Peekaboo ghost<br/>AI menu · hero console"]
+        GHOST -->|"4 suggested questions"| LOCAL["Site answers<br/>from site data"]
+        GHOST <--> MEMORY[("Chat memory<br/>sessionStorage")]
+        CMS["Private CMS<br/>JWT-gated · unlinked"]
+    end
 
+    subgraph services["☁️ Outside this repo"]
+        direction LR
+        API["REST API<br/>FastAPI · JWT auth"] --> STORE[("Content store")]
+        API --> RESEND["Resend<br/>contact email"]
+        MEDIUM["Medium"] -->|"posts"| API
+        LLM["Chat endpoint<br/>retrieval + LLM"]
+    end
+
+    PAGES -.->|"serves"| browser
     UI -->|"axios · typed DTOs"| API
-    UI -->|"POST question"| LLM
     CMS -->|"CRUD · Bearer token"| API
-    API --> STORE
-    API --> RESEND
-    MEDIUM -->|"posts"| API
-    FALLBACK -.->|"cold start or API down"| UI
+    GHOST -->|"question + last 6 turns"| LLM
 ```
 
 > **Note** — the API and the chat endpoint are separate services and aren't in this repo. Without the API the front end falls back to bundled static content, and without the chat endpoint the ghost says it isn't connected yet, so `npm run dev` works standalone.
