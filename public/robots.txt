@@ -1,8 +1,8 @@
 # https://vyomairit.github.io
 #
-# Deliberately does not list /sign-me or /admin-me. They are unlinked
-# client-side routes, so a crawler has no way to reach them — naming them
-# here would be the only place they are published.
+# Deliberately lists no private routes. They are unlinked client-side
+# routes, so a crawler has no way to reach them, and naming them here would
+# publish them.
 
 User-agent: *
 Allow: /
