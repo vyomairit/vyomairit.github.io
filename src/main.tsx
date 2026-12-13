@@ -16,6 +16,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 // The resume page is a second view of the same data; split it so the home
 // page doesn't pay for its print layout.
 const Resume = lazy(() => import('./pages/Resume'))
+const Projects = lazy(() => import('./pages/Projects'))
 const Login = lazy(() => import('./pages/Login'))
 const AdminLayout = lazy(() => import('./pages/AdminLayout'))
 const AdminHome = lazy(() => import('./pages/AdminHome'))
@@ -50,6 +51,8 @@ createRoot(rootElement).render(
           <Route element={<SiteShell />}>
             <Route path="/" element={<Home />} />
             <Route path="/resume" element={<Resume />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<Projects />} />
           </Route>
 
           {/* URL-only login (no link in the public UI) */}
