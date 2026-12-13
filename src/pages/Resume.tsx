@@ -179,8 +179,8 @@ const Resume = () => {
                     ))}
                   </div>
                 )}
-                <Link to={`/#project-${p.id}`} className="link-u arrow-link rs-more">
-                  View on the portfolio <ArrowUpRight />
+                <Link to={`/projects/${p.slug}`} className="link-u arrow-link rs-more">
+                  View project details <ArrowUpRight />
                 </Link>
               </li>
             ))}

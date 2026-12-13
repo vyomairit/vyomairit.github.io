@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useThemeStore } from "../stores/useThemeStore";
 import { useAssistantStore } from "../stores/useAssistantStore";
@@ -48,6 +48,7 @@ const SiteNav = () => {
   const openMenu = useAssistantStore((s) => s.openMenu);
   const { pathname } = useLocation();
   const onHome = pathname === "/";
+  const onProjects = pathname === "/projects" || pathname.startsWith("/projects/");
   const active = useActiveSection(onHome);
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -93,7 +94,16 @@ const SiteNav = () => {
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          {NAV.map((n) => sectionLink(n.hash, n.label, { className: active === n.hash ? "is-active" : undefined }))}
+          {NAV.map((n) => (
+            <Fragment key={n.hash}>
+              {sectionLink(n.hash, n.label, { className: active === n.hash ? "is-active" : undefined })}
+              {n.hash === "work" && (
+                <Link to="/projects" className={onProjects ? "is-active" : undefined}>
+                  Projects
+                </Link>
+              )}
+            </Fragment>
+          ))}
           <Link to="/resume" className={pathname === "/resume" ? "is-active" : undefined}>
             Resume
           </Link>
@@ -129,7 +139,16 @@ const SiteNav = () => {
 
       <div id="nav-sheet" className="nav-sheet" hidden={!sheet}>
         <div className="container">
-          {NAV.map((n) => sectionLink(n.hash, n.label, { onClick: () => setSheet(false) }))}
+          {NAV.map((n) => (
+            <Fragment key={n.hash}>
+              {sectionLink(n.hash, n.label, { onClick: () => setSheet(false) })}
+              {n.hash === "work" && (
+                <Link to="/projects" onClick={() => setSheet(false)}>
+                  Projects
+                </Link>
+              )}
+            </Fragment>
+          ))}
           <Link to="/resume" onClick={() => setSheet(false)}>
             Resume
           </Link>
