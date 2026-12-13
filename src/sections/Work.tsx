@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { Link, useNavigate } from "react-router-dom";
 import ProjectGallery from "../components/ProjectGallery";
-import ProjectModal from "../components/ProjectModal";
 import SectionHead from "../components/SectionHead";
-import { ArrowDown, ArrowUpRight } from "../components/Icons";
+import { ArrowDown, ArrowRight } from "../components/Icons";
 import { FEATURED_COUNT, useSiteData } from "../hooks/useSiteData";
+import type { SiteProject } from "../hooks/useSiteData";
 import type { Project } from "../api/api";
 import { tone } from "../lib/style";
 
@@ -14,8 +13,6 @@ const TONES = ["teal", "indigo", "amber", "rose"] as const;
 
 // Long descriptions collapse behind "Read more" past this many characters.
 const CLAMP_AT = 340;
-
-const usable = (url: string | null | undefined): url is string => /^https?:\/\//.test(url ?? "");
 
 const initials = (name: string) =>
   name
@@ -37,15 +34,15 @@ const StackPlate = ({ project }: { project: Project }) => (
   </div>
 );
 
-type CardProps = { project: Project; n: number; onOpen: (index: number) => void };
+type CardProps = { project: SiteProject; n: number };
 
-const ProjectCard = ({ project, n, onOpen }: CardProps) => {
+const ProjectCard = ({ project, n }: CardProps) => {
+  const navigate = useNavigate();
+  const href = `/projects/${project.slug}`;
   const [open, setOpen] = useState(false);
   const description = project.description?.trim() ?? "";
   const long = description.length > CLAMP_AT;
   const paragraphs = description.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  const code = usable(project.github_url) ? project.github_url : null;
-  const demo = usable(project.demo_url) ? project.demo_url : null;
 
   return (
     <article
@@ -67,9 +64,9 @@ const ProjectCard = ({ project, n, onOpen }: CardProps) => {
             )}
           </p>
           <h3 className="case-title">
-            <button type="button" className="case-title-btn" onClick={() => onOpen(0)}>
+            <Link to={href} className="case-title-btn">
               {project.name}
-            </button>
+            </Link>
           </h3>
 
           <div id={`project-${project.id}-desc`} className={`case-desc${long && !open ? " is-clamped" : ""}`}>
@@ -101,16 +98,9 @@ const ProjectCard = ({ project, n, onOpen }: CardProps) => {
                 <ArrowDown className="case-toggle-icon" />
               </button>
             )}
-            {code && (
-              <a href={code} target="_blank" rel="noopener noreferrer" className="link-u arrow-link">
-                <FontAwesomeIcon icon={faGithub} /> View code
-              </a>
-            )}
-            {demo && (
-              <a href={demo} target="_blank" rel="noopener noreferrer" className="link-u arrow-link">
-                Live demo <ArrowUpRight />
-              </a>
-            )}
+            <Link to={href} className="btn btn-primary btn-sm case-details" aria-label={`View details: ${project.name}`}>
+              View details <ArrowRight />
+            </Link>
           </div>
         </div>
 
@@ -119,7 +109,8 @@ const ProjectCard = ({ project, n, onOpen }: CardProps) => {
             <ProjectGallery
               images={project.image_url}
               name={project.name}
-              onOpen={onOpen}
+              // A screenshot opens the project page on that screenshot.
+              onOpen={(shot) => navigate(href, { state: { shot } })}
               fallback={<StackPlate project={project} />}
             />
           </div>
@@ -131,7 +122,6 @@ const ProjectCard = ({ project, n, onOpen }: CardProps) => {
 
 const Work = () => {
   const { featured, projectsLoading } = useSiteData();
-  const [active, setActive] = useState<{ project: Project; index: number } | null>(null);
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
@@ -159,12 +149,7 @@ const Work = () => {
                   <div key={i} className="skeleton case-skeleton" />
                 ))
               : featured.map((project, i) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    n={i + 1}
-                    onOpen={(index) => setActive({ project, index })}
-                  />
+                  <ProjectCard key={project.id} project={project} n={i + 1} />
                 ))}
           </div>
           <div className="hs-ui container" aria-hidden="true">
@@ -175,8 +160,6 @@ const Work = () => {
           </div>
         </div>
       </div>
-
-      <ProjectModal project={active?.project ?? null} startIndex={active?.index ?? 0} onClose={() => setActive(null)} />
     </section>
   );
 };

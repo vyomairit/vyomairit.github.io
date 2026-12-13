@@ -82,7 +82,7 @@ const AiPanel = ({ seed }: { seed: string }) => {
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const theme = useThemeStore((s) => s.theme);
   const { turns, busy, ask, retry, clear } = useChat();
-  const { email, resumeUrl, links } = useSiteData();
+  const { email, resumeUrl, links, allProjects } = useSiteData();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -161,6 +161,32 @@ const AiPanel = ({ seed }: { seed: string }) => {
     );
 
     list.push({
+      id: "projects",
+      group: "Go to",
+      label: "All projects",
+      keywords: "projects portfolio work github readme screenshots page",
+      icon: <Corner />,
+      run: () => {
+        closeMenu();
+        navigate("/projects");
+      },
+    });
+
+    allProjects.forEach((p) =>
+      list.push({
+        id: `project-${p.slug}`,
+        group: "Go to",
+        label: `Project: ${p.name}`,
+        keywords: `${p.name} project ${p.technologies.join(" ")}`,
+        icon: <Corner />,
+        run: () => {
+          closeMenu();
+          navigate(`/projects/${p.slug}`);
+        },
+      })
+    );
+
+    list.push({
       id: "resume",
       group: "Actions",
       label: "Open the resume page",
@@ -220,7 +246,7 @@ const AiPanel = ({ seed }: { seed: string }) => {
     );
 
     return list;
-  }, [goTo, closeMenu, navigate, resumeUrl, email, copied, copyEmail, theme, toggleTheme, links]);
+  }, [goTo, closeMenu, navigate, resumeUrl, email, copied, copyEmail, theme, toggleTheme, links, allProjects]);
 
   const q = query.trim().toLowerCase();
 

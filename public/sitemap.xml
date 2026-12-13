@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  One entry: the portfolio is a single page and every section is an in-page
-  anchor, not a separate document. No <lastmod> on purpose — a hardcoded date
+  The home page and the projects index. Each project's own page
+  (/projects/:slug) comes from the CMS, so it isn't listed here. No <lastmod> on purpose — a hardcoded date
   goes stale silently, and a wrong one is worse than none.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vyomairit.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://vyomairit.github.io/projects</loc>
   </url>
 </urlset>
