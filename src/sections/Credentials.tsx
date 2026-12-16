@@ -9,7 +9,7 @@ const Credentials = () => {
     <section id="credentials" className="section" aria-labelledby="credentials-title">
       <div className="container">
         <SectionHead
-          index="06"
+          index="05"
           label="Credentials"
           id="credentials-title"
           title={

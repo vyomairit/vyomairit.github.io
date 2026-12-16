@@ -15,7 +15,7 @@ const About = () => {
     <section id="about" className="section section-alt" aria-labelledby="about-title">
       <div className="container">
         <SectionHead
-          index="03"
+          index="02"
           label="About"
           id="about-title"
           title={

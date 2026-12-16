@@ -66,6 +66,7 @@
    and the opening preloader. */
 [data-theme="dark"],
 :root:not([data-theme="dark"]) .hero,
+:root:not([data-theme="dark"]) .pjx-stage,
 :root:not([data-theme="dark"]) .nav.on-hero:not(.is-scrolled):not(.is-sheet),
 .pl {
   color-scheme: dark;
