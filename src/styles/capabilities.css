@@ -1,452 +1,497 @@
-/* ── What I do: one question, end to end ─────────────────────────────────────
-   A dark band (dark in both themes, see index.css) with the question at the
-   top, five stages joined by a gradient track, and the trace underneath.
-   Each stage reads its colour from --tone. On first view a pulse runs the
-   track once and lights each stage as it passes. */
+/* ── What I do: capability bento ─────────────────────────────────────────
+   Six-column grid: wide cards span four, the rest two. Each card reads its
+   accent from --tone (set inline by Capabilities.tsx). Hover uses the
+   `translate` property so it never fights the reveal's `transform`. */
 
-.q1-band {
-  position: relative;
-  margin-top: clamp(28px, 4vw, 48px);
-  padding: clamp(22px, 3.4vw, 40px);
-  border: 1px solid rgb(var(--line));
-  border-radius: 28px;
-  background:
-    radial-gradient(60% 80% at 8% 0%, rgb(59 10 107 / 0.55), transparent 60%),
-    radial-gradient(
-      50% 70% at 100% 100%,
-      rgb(0 229 255 / 0.1),
-      transparent 60%
-    ),
-    rgb(var(--bg));
-  color: rgb(var(--ink));
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
+.caps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* ── The question ── */
+.cap {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(18px, 1.8vw, 22px) clamp(18px, 1.8vw, 22px)
+    clamp(22px, 2.4vw, 30px);
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--card));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    translate 0.35s var(--ease),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease);
+}
 
-.q1-ask {
+/* Soft tone glow in the corner, brighter on hover. */
+.cap::before {
+  content: "";
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--tone) / 0.14),
+    transparent
+  );
+  opacity: 0.6;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cap:hover {
+  translate: 0 -4px;
+  border-color: rgb(var(--tone) / 0.5);
+  box-shadow: var(--shadow-lg);
+}
+
+.cap:focus-within {
+  border-color: rgb(var(--tone) / 0.5);
+}
+
+.cap:hover::before {
+  opacity: 1;
+}
+
+.cap--wide {
+  grid-column: span 4;
+}
+
+.cap--split {
+  flex-direction: row-reverse;
+  align-items: flex-end;
+}
+
+.cap--split {
+  align-items: stretch;
+  gap: 28px;
+}
+
+.cap--split .cap-visual {
+  flex: 1 1 48%;
+}
+
+.cap--split .cap-copy {
+  flex: 1 1 52%;
+  align-self: center;
+  padding-left: clamp(4px, 0.8vw, 10px);
+}
+
+/* Every card leads with the same stage: a tinted panel in the card's tone
+   with a faint dot grid, so the visuals line up row to row. */
+.cap-visual {
+  position: relative;
+  flex: 1 0 auto;
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 34px;
-}
-
-.q1-ask-label {
-  flex: none;
-  font-size: 12px;
-  color: rgb(var(--ink-3));
-}
-
-.q1-bubble {
-  margin: 0;
-  padding: 12px 18px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 18px 18px 18px 4px;
-  background: rgb(var(--ink) / 0.06);
-  font-size: clamp(16px, 1.4vw, 18px);
-  line-height: 1.45;
-}
-
-/* ── The track ── */
-
-.q1-track {
-  position: relative;
-}
-
-.q1-stages {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(4, auto);
-  column-gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* The line the stages hang from, coloured stage to stage. */
-.q1-stages::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    rgb(var(--amber)),
-    rgb(var(--teal)) 30%,
-    rgb(var(--indigo)) 55%,
-    rgb(var(--rose)) 78%,
-    rgb(var(--ink))
-  );
-  opacity: 0.85;
-}
-
-.q1-pulse {
-  position: absolute;
-  z-index: 1;
-  top: 2px;
-  left: calc(100% - 14px);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow:
-    0 0 0 6px rgb(255 255 255 / 0.1),
-    0 0 24px rgb(var(--teal));
-  opacity: 0;
-}
-
-.q1-band.is-running .q1-pulse {
-  animation: q1-run 3.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
-}
-
-@keyframes q1-run {
-  0% {
-    left: 2px;
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    left: calc(100% - 14px);
-    opacity: 0;
-  }
-}
-
-.q1-stage {
-  position: relative;
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  padding-top: 34px;
-  transition: opacity 0.3s ease;
-}
-
-/* Pointing at one stage brings it forward. */
-@media (hover: hover) {
-  .q1-stages:has(.q1-stage:hover) .q1-stage:not(:hover) {
-    opacity: 0.55;
-  }
-}
-
-/* The stage's stop on the track. */
-.q1-stage::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid rgb(var(--tone));
-  border-radius: 50%;
-  background: rgb(var(--bg));
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.q1-stage:hover::before {
-  background: rgb(var(--tone));
-  box-shadow: 0 0 18px rgb(var(--tone));
-}
-
-.q1-band.is-running .q1-stage {
-  animation: q1-light 0.7s var(--ease) both;
-  animation-delay: calc(0.25s + var(--i) * 0.62s);
-}
-
-@keyframes q1-light {
-  from {
-    opacity: 0.3;
-    transform: translateY(6px);
-  }
-}
-
-.q1-name {
-  margin: 0;
-  font-size: clamp(19px, 1.8vw, 22px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.q1-kicker {
-  margin: 2px 0 16px;
-  font-family: var(--font-serif);
-  font-size: clamp(17px, 1.6vw, 19px);
-  font-style: italic;
-  color: rgb(var(--tone));
-}
-
-/* ── What the question looks like at each stage ── */
-
-.q1-art {
-  box-sizing: border-box;
-  padding: 14px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 14px;
-  background: rgb(var(--card) / 0.8);
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: rgb(var(--ink-2));
+  justify-content: center;
+  min-height: 196px;
+  padding: 22px;
+  border: 1px solid rgb(var(--tone) / 0.16);
+  border-radius: calc(var(--radius-lg) - 8px);
+  background:
+    radial-gradient(rgb(var(--tone) / 0.16) 1px, transparent 1.4px) 0 0 / 16px
+      16px,
+    linear-gradient(
+      160deg,
+      rgb(var(--tone) / 0.09),
+      rgb(var(--tone) / 0.02) 70%
+    );
   transition:
     border-color 0.3s ease,
-    transform 0.3s var(--ease),
-    box-shadow 0.3s ease;
+    background-color 0.3s ease;
 }
 
-.q1-stage:hover .q1-art {
-  border-color: rgb(var(--tone) / 0.6);
-  box-shadow: 0 18px 40px -22px rgb(var(--tone) / 0.7);
-  transform: translateY(-3px);
+.cap:hover .cap-visual {
+  border-color: rgb(var(--tone) / 0.32);
 }
 
-/* The answer is the payoff: it reads like a chat reply. */
-.q1-stage:last-child .q1-art {
-  border-color: rgb(var(--ink) / 0.22);
-  background: rgb(var(--ink) / 0.07);
-  border-radius: 14px 14px 14px 4px;
+.cap-copy {
+  margin-top: auto;
+  padding: 0 clamp(4px, 0.6vw, 10px);
 }
 
-.q1-rows {
+/* A short tone rule above each title ties the copy to its panel. */
+.cap-title::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgb(var(--tone));
+  transition: width 0.35s var(--ease);
+}
+
+.cap:hover .cap-title::before {
+  width: 48px;
+}
+
+.cap-title {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 22px);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cap-body {
+  margin: 10px 0 0;
+  color: rgb(var(--ink-2));
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.cap-chips {
+  margin-top: 18px;
+}
+
+/* ── Visual: agent graph ── */
+
+.cap-graph {
   width: 100%;
-  border-collapse: collapse;
+  max-width: 520px;
+  height: auto;
+  overflow: visible;
 }
 
-.q1-rows td {
-  padding: 4px 0;
-  border-bottom: 1px solid rgb(var(--line));
+.cap-edge {
+  fill: none;
+  stroke: rgb(var(--tone) / 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  animation: cap-flow 1.6s linear infinite;
 }
 
-.q1-rows td:last-child {
-  text-align: right;
-  color: rgb(var(--amber));
+.cap-node rect {
+  fill: rgb(var(--card));
+  stroke: rgb(var(--tone) / 0.3);
 }
 
-.q1-art-foot {
-  margin: 8px 0 0;
+.cap-node text {
+  fill: rgb(var(--ink-2));
+  font-family: var(--font-mono);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.cap-hub rect {
+  fill: rgb(var(--tone) / 0.16);
+  stroke: rgb(var(--tone) / 0.8);
+}
+
+.cap-hub text {
+  fill: rgb(var(--ink));
+  font-weight: 600;
+}
+
+@keyframes cap-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* ── Visual: retrieval steps ── */
+
+.cap-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.cap-steps li {
+  position: relative;
+  padding: 6px 12px 6px 26px;
+  border-radius: 10px;
+  color: rgb(var(--ink-2));
+  animation: cap-step 5s var(--ease) infinite;
+  animation-delay: calc(var(--d, 0) * 0.8s);
+}
+
+.cap-steps li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: rgb(var(--tone));
+}
+
+.cap-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  top: calc(50% + 6px);
+  height: calc(100% - 6px);
+  width: 1px;
+  background: rgb(var(--line));
+}
+
+@keyframes cap-step {
+  0%,
+  22%,
+  100% {
+    background: transparent;
+  }
+  6%,
+  16% {
+    background: rgb(var(--tone) / 0.12);
+    color: rgb(var(--ink));
+  }
+}
+
+/* ── Visual: code ── */
+
+.cap-code {
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: rgb(var(--card) / 0.85);
+  box-shadow: 0 10px 30px -18px rgb(var(--tone) / 0.5);
+  color: rgb(var(--ink-2));
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.cap-code .c {
   color: rgb(var(--ink-3));
 }
 
-.q1-hits {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.cap-code .k {
+  color: rgb(var(--tone));
+  font-weight: 600;
 }
 
-.q1-hits li {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  padding: 6px 8px;
-  border-radius: 8px;
+.cap-code .d,
+.cap-code .f {
+  color: rgb(var(--accent));
 }
 
-.q1-hits li:first-child {
-  background: rgb(var(--teal) / 0.1);
-  color: rgb(var(--ink));
-}
-
-.q1-hits span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.q1-hits b {
-  font-weight: 500;
-  color: rgb(var(--teal));
-}
-
-.q1-code {
-  margin: 0;
-  font: inherit;
-  white-space: pre-wrap;
-}
-
-.q1-kw {
-  color: rgb(var(--indigo));
-}
-
-.q1-str {
-  color: rgb(var(--amber));
-}
-
-.q1-checks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.q1-checks li {
-  margin-bottom: 7px;
-}
-
-.q1-checks li::before {
-  content: "✓";
-  margin-right: 8px;
+.cap-code .t,
+.cap-code .n {
   color: rgb(var(--rose));
 }
 
-.q1-answer {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: rgb(var(--ink));
-}
-
-.q1-answer code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.q1-answer sup {
-  margin-left: 1px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: rgb(var(--teal));
-}
-
-.q1-where {
-  margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: rgb(var(--ink-2));
-}
-
-.q1-where-label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 11px;
-  color: rgb(var(--ink-3));
-}
-
-.q1-where b {
-  font-weight: 600;
+.cap-code .arrow {
   color: rgb(var(--tone));
 }
 
-.q1-stage:last-child .q1-where b {
-  color: rgb(var(--ink));
-}
+/* ── Visual: governed flow ── */
 
-/* ── The trace ── */
-
-.q1-trace {
+/* Top to bottom: each stop is a pill joined to the next by a short tone
+   line; the last stop, the human at the end of the line, is filled. */
+.cap-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 260px;
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  margin-top: 30px;
-  padding-top: 16px;
-  border-top: 1px dashed rgb(var(--line));
+  gap: 10px;
+  font-size: 12.5px;
 }
 
-.q1-trace-label {
-  font-size: 11.5px;
-  color: rgb(var(--ink-3));
-}
-
-.q1-spans {
+.cap-flow li {
+  position: relative;
   display: flex;
-  gap: 6px;
-  min-width: 0;
-}
-
-.q1-spans span {
-  flex-basis: 0;
-  min-width: 0;
-  height: 22px;
-  padding: 0 8px;
-  overflow: hidden;
-  border: 1px solid rgb(var(--teal) / 0.35);
-  border-radius: 6px;
-  background: rgb(var(--teal) / 0.12);
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: rgb(var(--card));
   color: rgb(var(--ink-2));
-  font-size: 11px;
-  line-height: 20px;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.q1-note {
-  margin: 14px 0 0;
+.cap-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 10px;
+  background: rgb(var(--tone) / 0.7);
+}
+
+.cap-flow li:first-child {
+  color: rgb(var(--ink));
+  font-weight: 600;
+}
+
+.cap-flow li:last-child {
+  border-color: rgb(var(--tone));
+  background: rgb(var(--tone));
+  color: rgb(var(--card));
+  font-weight: 600;
+}
+
+/* ── Visual: trace waterfall ── */
+
+.cap-trace {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+}
+
+.cap-span {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
   font-size: 12px;
+  color: rgb(var(--ink-2));
+}
+
+.cap-span-track {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(var(--card));
+  box-shadow: inset 0 0 0 1px rgb(var(--line));
+  overflow: hidden;
+}
+
+.cap-span-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--tone));
+  transform-origin: left;
+  animation: cap-bar 4s var(--ease) infinite;
+  animation-delay: calc(var(--d, 0) * 0.35s);
+}
+
+@keyframes cap-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  25%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+}
+
+/* ── Visual: product layers ── */
+
+.cap-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.cap-layers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: rgb(var(--card));
   color: rgb(var(--ink-3));
 }
 
-/* ── Narrow screens: the track runs down the left ── */
+.cap-layers b {
+  font-weight: 500;
+  color: rgb(var(--ink));
+}
+
+/* Each layer sits a little further in: front end on top, data underneath. */
+.cap-layers li:nth-child(2) {
+  margin: 0 10px;
+}
+
+.cap-layers li:nth-child(3) {
+  margin: 0 20px;
+  border-color: rgb(var(--tone) / 0.5);
+  background: rgb(var(--tone) / 0.1);
+}
+
+/* ── Responsive ── */
 
 @media (max-width: 960px) {
-  .q1-ask {
+  .caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap,
+  .cap--wide {
+    grid-column: span 1;
+  }
+
+  .cap--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .caps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap--wide {
+    grid-column: span 1;
+  }
+
+  .cap--split {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 28px;
+    align-items: stretch;
   }
 
-  .q1-stages {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    gap: 32px;
+  .cap--split .cap-copy {
+    padding-left: clamp(4px, 0.6vw, 10px);
   }
 
-  .q1-stages::before {
-    top: 8px;
-    bottom: 8px;
-    left: 8px;
-    right: auto;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(
-      rgb(var(--amber)),
-      rgb(var(--teal)) 30%,
-      rgb(var(--indigo)) 55%,
-      rgb(var(--rose)) 78%,
-      rgb(var(--ink))
-    );
+  .cap-visual {
+    min-height: 0;
   }
 
-  .q1-pulse {
-    display: none;
-  }
-
-  .q1-stage {
-    display: block;
-    grid-row: auto;
-    padding: 0 0 0 34px;
-  }
-
-  .q1-stage::before {
-    top: 4px;
-  }
-
-  .q1-art {
-    max-width: 460px;
-  }
-
-  .q1-trace {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .q1-spans {
-    flex-wrap: wrap;
-  }
-
-  .q1-spans span {
-    flex: 1 1 auto !important;
+  /* The graph scales down with the card; keep its labels readable. */
+  .cap-node text {
+    font-size: 19px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .q1-band.is-running .q1-pulse,
-  .q1-band.is-running .q1-stage {
+  .cap-edge,
+  .cap-steps li,
+  .cap-span-track i {
     animation: none;
+  }
+
+  .cap,
+  .cap-title::before {
+    transition: none;
   }
 }
