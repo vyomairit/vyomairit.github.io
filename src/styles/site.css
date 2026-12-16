@@ -835,137 +835,8 @@
   }
 }
 
-/* ── More projects ──────────────────────────────────────────────────────── */
+/* ── Featured projects: titles and the link to every project ──────────── */
 
-.projects {
-  margin-top: calc(clamp(72px, 10vw, 128px) * -0.4);
-  padding-bottom: clamp(72px, 10vw, 128px);
-}
-
-.projects-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgb(var(--line));
-}
-
-.projects-title {
-  font-size: 22px;
-  font-weight: 620;
-  letter-spacing: -0.02em;
-}
-
-.projects-head .mono {
-  font-size: 12px;
-  color: rgb(var(--ink-3));
-}
-
-.projects-head .projects-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgb(var(--accent));
-}
-
-.projects-all svg {
-  width: 13px;
-  height: 13px;
-}
-
-.project-list {
-  display: grid;
-  gap: 0;
-}
-
-.project-list > .skeleton {
-  margin-top: 16px;
-}
-
-.project {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid rgb(var(--line));
-}
-
-.project-thumb {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border: 1px solid rgb(var(--line));
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgb(var(--surface));
-}
-
-.project-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-
-.project:hover .project-thumb img {
-  transform: scale(1.05);
-}
-
-/* "+2": more screenshots than the thumbnail shows. */
-.project-thumb-more {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgb(5 5 5 / 0.6);
-  color: #fff;
-  font-size: 11px;
-}
-
-.project h4 {
-  font-size: 19px;
-  font-weight: 620;
-  letter-spacing: -0.015em;
-}
-
-.project p {
-  margin: 6px 0 12px;
-  color: rgb(var(--ink-2));
-  font-size: 15px;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-links {
-  display: flex;
-  gap: 8px;
-}
-
-.project-links svg {
-  width: 14px;
-  height: 14px;
-}
-
-.project--plain {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-/* Thumbnails, titles and the Details button open the project's page (/projects/:slug). */
-
-a.project-thumb {
-  display: block;
-  width: 100%;
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-}
-
-.project-title-btn,
 .case-title-btn {
   padding: 0;
   text-decoration: none;
@@ -979,30 +850,43 @@ a.project-thumb {
   transition: color 0.2s ease;
 }
 
-.project:hover .project-title-btn,
-.project-title-btn:hover,
 .case-title-btn:hover {
   color: rgb(var(--accent));
 }
 
-.project-thumb:focus-visible,
-.project-title-btn:focus-visible,
 .case-title-btn:focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-@media (max-width: 760px) {
-  .project,
-  .project--plain {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
+.work-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: 22px clamp(20px, 3vw, 32px);
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--card));
+  box-shadow: var(--shadow);
+}
 
-  .project-thumb {
-    max-width: 100%;
-  }
+.work-all p {
+  margin: 0;
+  color: rgb(var(--ink-2));
+  font-size: 15px;
+}
+
+.work-all strong {
+  color: rgb(var(--ink));
+  font-weight: 620;
+}
+
+.work-all-aside a {
+  color: rgb(var(--accent));
 }
 
 /* ── About ──────────────────────────────────────────────────────────────── */

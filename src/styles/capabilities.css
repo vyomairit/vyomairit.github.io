@@ -1,0 +1,408 @@
+/* ── What I do: capability bento ─────────────────────────────────────────
+   Six-column grid: wide cards span four, the rest two. Each card reads its
+   accent from --tone (set inline by Capabilities.tsx). Hover uses the
+   `translate` property so it never fights the reveal's `transform`. */
+
+.caps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cap {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--card));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: translate 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+}
+
+/* Soft tone glow in the corner, brighter on hover. */
+.cap::before {
+  content: "";
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--tone) / 0.14), transparent);
+  opacity: 0.6;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cap:hover {
+  translate: 0 -3px;
+  border-color: rgb(var(--tone) / 0.45);
+  box-shadow: var(--shadow-lg);
+}
+
+.cap:hover::before {
+  opacity: 1;
+}
+
+.cap--wide {
+  grid-column: span 4;
+}
+
+.cap--split {
+  flex-direction: row-reverse;
+  align-items: flex-end;
+}
+
+.cap--split .cap-visual {
+  flex: 1 1 48%;
+}
+
+.cap--split .cap-copy {
+  flex: 1 1 52%;
+}
+
+.cap-n {
+  font-size: 12px;
+  color: rgb(var(--ink-3));
+}
+
+.cap--split .cap-n {
+  position: absolute;
+  top: clamp(22px, 2.4vw, 32px);
+  left: clamp(22px, 2.4vw, 32px);
+}
+
+.cap-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.cap-copy {
+  margin-top: auto;
+}
+
+.cap-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cap-body {
+  margin: 10px 0 0;
+  color: rgb(var(--ink-2));
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cap-chips {
+  margin-top: 18px;
+}
+
+/* ── Visual: agent graph ── */
+
+.cap-graph {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  overflow: visible;
+}
+
+.cap-edge {
+  fill: none;
+  stroke: rgb(var(--tone) / 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  animation: cap-flow 1.6s linear infinite;
+}
+
+.cap-node rect {
+  fill: rgb(var(--surface));
+  stroke: rgb(var(--line));
+}
+
+.cap-node text {
+  fill: rgb(var(--ink-2));
+  font-family: var(--font-mono);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.cap-hub rect {
+  fill: rgb(var(--tone) / 0.1);
+  stroke: rgb(var(--tone) / 0.55);
+}
+
+.cap-hub text {
+  fill: rgb(var(--ink));
+  font-weight: 600;
+}
+
+@keyframes cap-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* ── Visual: retrieval steps ── */
+
+.cap-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.cap-steps li {
+  position: relative;
+  padding: 7px 12px 7px 26px;
+  border-radius: 10px;
+  color: rgb(var(--ink-2));
+  animation: cap-step 5s var(--ease) infinite;
+  animation-delay: calc(var(--d, 0) * 0.8s);
+}
+
+.cap-steps li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: rgb(var(--tone));
+}
+
+.cap-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  top: calc(50% + 6px);
+  height: calc(100% - 6px);
+  width: 1px;
+  background: rgb(var(--line));
+}
+
+@keyframes cap-step {
+  0%,
+  22%,
+  100% {
+    background: transparent;
+  }
+  6%,
+  16% {
+    background: rgb(var(--tone) / 0.12);
+    color: rgb(var(--ink));
+  }
+}
+
+/* ── Visual: code ── */
+
+.cap-code {
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink-2));
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.cap-code .c {
+  color: rgb(var(--ink-3));
+}
+
+.cap-code .k {
+  color: rgb(var(--tone));
+  font-weight: 600;
+}
+
+.cap-code .d,
+.cap-code .f {
+  color: rgb(var(--accent));
+}
+
+.cap-code .t,
+.cap-code .n {
+  color: rgb(var(--rose));
+}
+
+.cap-code .arrow {
+  color: rgb(var(--tone));
+}
+
+/* ── Visual: governed flow ── */
+
+.cap-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+  font-size: 12.5px;
+}
+
+/* Left to right, then down. Each stop is a pill with an arrow to the next;
+   the last stop spans both columns: the human at the end of the line. */
+.cap-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink-2));
+  white-space: nowrap;
+}
+
+.cap-flow li:nth-child(odd):not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -15px;
+  color: rgb(var(--tone));
+}
+
+.cap-flow li:nth-child(even)::after {
+  content: "↙";
+  position: absolute;
+  bottom: -21px;
+  left: -12px;
+  color: rgb(var(--tone));
+}
+
+.cap-flow li:last-child {
+  grid-column: 1 / -1;
+  border-color: rgb(var(--tone) / 0.55);
+  background: rgb(var(--tone) / 0.1);
+  color: rgb(var(--ink));
+  font-weight: 600;
+}
+
+.cap-flow li:first-child {
+  color: rgb(var(--ink));
+  font-weight: 600;
+}
+
+/* ── Visual: trace waterfall ── */
+
+.cap-trace {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+}
+
+.cap-span {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: rgb(var(--ink-3));
+}
+
+.cap-span-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(var(--line) / 0.6);
+  overflow: hidden;
+}
+
+.cap-span-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--tone) / 0.75);
+  transform-origin: left;
+  animation: cap-bar 4s var(--ease) infinite;
+  animation-delay: calc(var(--d, 0) * 0.35s);
+}
+
+@keyframes cap-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  25%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 960px) {
+  .caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap,
+  .cap--wide {
+    grid-column: span 1;
+  }
+
+  .cap--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .caps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap--wide {
+    grid-column: span 1;
+  }
+
+  .cap--split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cap--split .cap-n {
+    position: static;
+  }
+
+  /* The graph scales down with the card; keep its labels readable. */
+  .cap-node text {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-edge,
+  .cap-steps li,
+  .cap-span-track i {
+    animation: none;
+  }
+
+  .cap {
+    transition: none;
+  }
+}

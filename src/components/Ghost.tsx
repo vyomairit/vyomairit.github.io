@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useAssistantStore } from "../stores/useAssistantStore";
 import { useEyeTracking } from "../hooks/useEyeTracking";
 import { PeekGhost } from "./GhostMark";
@@ -17,6 +18,20 @@ const Ghost = () => {
   const toggleMenu = useAssistantStore((s) => s.toggleMenu);
   const rootRef = useRef<HTMLButtonElement | null>(null);
   const [hint, setHint] = useState(false);
+  const [tucked, setTucked] = useState(false);
+  const { pathname } = useLocation();
+
+  // While the hero's ask console is on screen, the ghost is redundant; on
+  // narrow screens it also sits on top of it, so the CSS tucks it away then.
+  useEffect(() => {
+    const consoleEl = document.querySelector(".hero .console");
+    if (!consoleEl) return;
+    const io = new IntersectionObserver(([entry]) => setTucked(Boolean(entry?.isIntersecting)), {
+      threshold: 0.15,
+    });
+    io.observe(consoleEl);
+    return () => io.disconnect();
+  }, [pathname]);
 
   // Eyes (and a little of the face) follow the pointer in every direction,
   // or the finger, or the scroll; it glances around when idle. No body lean:
@@ -68,7 +83,7 @@ const Ghost = () => {
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
-    <div className={`ghost-dock${open ? " is-open" : ""}${hint ? " show-hint" : ""}`}>
+    <div className={`ghost-dock${open ? " is-open" : ""}${hint ? " show-hint" : ""}${tucked && pathname === "/" && !open ? " is-tucked" : ""}`}>
       <div className="ghost-hint" role="status">
         <strong>Ask me about Deepak</strong>
         <span className="mono">
