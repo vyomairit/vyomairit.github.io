@@ -204,29 +204,19 @@ export const fallbackRecognitions: Recognition[] = [
 ];
 
 // ─── Projects ──────────────────────────────────────────────────────────────
-// Only shown while the projects API is unreachable or empty; the Work section
-// otherwise renders the API's own top four.
+// Only shown while the projects API is unreachable or empty. Keep the order
+// and priorities in step with the database (1 shows first).
 export const fallbackProjects: Project[] = [
   {
-    id: 'fallback-project-playlistforge',
-    name: "PlaylistForge",
+    id: 'fallback-project-mergeguard',
+    name: "MergeGuard",
     description:
-      "Manage YouTube playlists from a single interface. Browse any public playlist, select videos, and add them to your own playlists \u2014 all without touching the YouTube UI.",
-    github_url: 'https://github.com/vyomairit/PlaylistForge',
-    demo_url: 'https://playlistforg.netlify.app/',
-    technologies: ['FastAPI', 'ReactJS', 'Postgres', 'Redis', 'SQLAlchemy'],
+      "MergeGuard is an AI-powered pull request review agent that analyzes code changes for bugs, security vulnerabilities, performance issues, code quality, and best practices. It provides intelligent, context-aware feedback to help development teams review code faster, maintain high-quality standards, and merge with confidence.",
+    github_url: 'https://github.com/vyomairit/MergeGuard',
+    demo_url: 'https://github.com/vyomairit/MergeGuard',
+    technologies: ['LangChain', 'LangGraph', 'Python', 'Pydantic', 'Github'],
     image_url: [],
-    active: true,
-  },
-  {
-    id: 'fallback-project-portfolio',
-    name: "Portfolio",
-    description:
-      "A place I actually enjoy building. Every section is an excuse to try something new with design and interaction, then ship it. It's where my projects live, my writing lands, and the occasional over-engineered hero animation earns its keep.",
-    github_url: 'https://github.com/vyomairit/vyomairit.github.io',
-    demo_url: 'https://vyomairit.github.io',
-    technologies: ['LangChain', 'Python', 'FastAPI', 'Postgres', 'Redis', 'ReactJS', 'AI Agent'],
-    image_url: [],
+    priority: 1,
     active: true,
   },
   {
@@ -238,17 +228,7 @@ export const fallbackProjects: Project[] = [
     demo_url: 'https://github.com/vyomairit/dynamic-knowledge-agent',
     technologies: ['Python', 'ReAct', 'FastMCP', 'LangGraph', 'LangChain'],
     image_url: [],
-    active: true,
-  },
-  {
-    id: 'fallback-project-mergeguard',
-    name: "MergeGuard",
-    description:
-      "MergeGuard is an AI-powered pull request review agent that analyzes code changes for bugs, security vulnerabilities, performance issues, code quality, and best practices. It provides intelligent, context-aware feedback to help development teams review code faster, maintain high-quality standards, and merge with confidence.",
-    github_url: 'https://github.com/vyomairit/MergeGuard',
-    demo_url: 'https://github.com/vyomairit/MergeGuard',
-    technologies: ['LangChain', 'LangGraph', 'Python', 'Pydantic', 'Github'],
-    image_url: [],
+    priority: 2,
     active: true,
   },
   {
@@ -260,6 +240,31 @@ export const fallbackProjects: Project[] = [
     demo_url: 'https://github.com/vyomairit/Transcriber',
     technologies: ['Python', 'FastAPI', 'LangChain', 'ChromaDB', 'Pydantic'],
     image_url: [],
+    priority: 3,
+    active: true,
+  },
+  {
+    id: 'fallback-project-portfolio',
+    name: "Portfolio",
+    description:
+      "A place I actually enjoy building. Every section is an excuse to try something new with design and interaction, then ship it. It's where my projects live, my writing lands, and the occasional over-engineered hero animation earns its keep.",
+    github_url: 'https://github.com/vyomairit/vyomairit.github.io',
+    demo_url: 'https://vyomairit.github.io',
+    technologies: ['LangChain', 'Python', 'FastAPI', 'Postgres', 'Redis', 'ReactJS', 'AI Agent'],
+    image_url: [],
+    priority: 4,
+    active: true,
+  },
+  {
+    id: 'fallback-project-playlistforge',
+    name: "PlaylistForge",
+    description:
+      "Manage YouTube playlists from a single interface. Browse any public playlist, select videos, and add them to your own playlists \u2014 all without touching the YouTube UI.",
+    github_url: 'https://github.com/vyomairit/PlaylistForge',
+    demo_url: 'https://playlistforg.netlify.app/',
+    technologies: ['FastAPI', 'ReactJS', 'Postgres', 'Redis', 'SQLAlchemy'],
+    image_url: [],
+    priority: 5,
     active: true,
   },
 ];

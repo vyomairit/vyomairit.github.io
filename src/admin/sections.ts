@@ -8,8 +8,9 @@
  *  - date:        <input type="date">; sent as the raw YYYY-MM-DD string
  *  - list:        semicolon-separated input <-> string[] on the wire
  *  - bool:        a checkbox <-> boolean on the wire
+ *  - number:      <input type="number">; sent as a number, left out when blank
  */
-export type FieldType = 'text' | 'textarea' | 'url' | 'date' | 'list' | 'bool';
+export type FieldType = 'text' | 'textarea' | 'url' | 'date' | 'list' | 'bool' | 'number';
 
 export type SectionField = {
   name: string;
@@ -78,6 +79,12 @@ export const SECTIONS: SectionConfig[] = [
       { name: 'demo_url', label: 'Demo URL', type: 'url', required: true },
       { name: 'technologies', label: 'Technologies (semicolon separated)', type: 'list', required: true },
       { name: 'image_url', label: 'Image URLs (semicolon separated, first is the cover)', type: 'list' },
+      {
+        name: 'priority',
+        label: 'Priority',
+        type: 'number',
+        hint: '1 shows first; the top four are featured on the home page. Leave blank to keep the current order.',
+      },
     ],
   },
   {
@@ -173,6 +180,12 @@ export const toPayload = (
       } else if (field.required) {
         payload[field.name] = [];
       }
+      continue;
+    }
+
+    if (field.type === 'number') {
+      const text = String(raw ?? '').trim();
+      if (text !== '') payload[field.name] = Number(text);
       continue;
     }
 

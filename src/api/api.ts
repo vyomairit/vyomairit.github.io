@@ -189,6 +189,8 @@ export type Project = {
   technologies: string[];
   /** Screenshot URLs, first one is the cover. Empty when there are none. */
   image_url: string[];
+  /** Display order: 1 shows first. Missing from older backends. */
+  priority?: number;
   active: boolean;
 };
 
