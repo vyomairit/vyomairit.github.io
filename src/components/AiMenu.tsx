@@ -23,7 +23,6 @@ type Item = {
 
 const SECTIONS = [
   { hash: "capabilities", label: "What I do", keywords: "capabilities services skills rag agents data platforms" },
-  { hash: "work", label: "Featured projects", keywords: "case studies projects work rag agents" },
   { hash: "about", label: "About", keywords: "bio profile photo" },
   { hash: "experience", label: "Experience", keywords: "roles jobs education timeline" },
   { hash: "toolbox", label: "Toolbox", keywords: "skills stack tools" },

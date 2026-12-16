@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /projects and /projects/:slug — sidebar, index grid, detail page, README,
+   /projects and /projects/:slug — index (stage, spotlight, rows), sidebar, detail page, README,
    screenshot carousel (.sc) and the full-screen zoom viewer (.iz).
    Ships only with the lazy Projects page.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -338,157 +338,488 @@
   cursor: pointer;
 }
 
-/* ── Index grid ─────────────────────────────────────────────────────────── */
+/* ── Index: stage, spotlight, ranked rows ───────────────────────────────── */
 
-.pji-head {
+/* The title band takes the dark stage tones in both themes (see index.css)
+   and slides up under the sticky nav, like the home hero. */
+.pjx-stage {
+  position: relative;
+  margin-top: -68px;
+  padding: calc(68px + clamp(28px, 5vw, 64px)) 0 clamp(36px, 5vw, 56px);
+  background:
+    radial-gradient(60% 90% at 88% 0%, rgb(59 10 107 / 0.55), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgb(0 229 255 / 0.1), transparent 70%),
+    rgb(var(--bg));
+  color: rgb(var(--ink));
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* A faint dot grid, the diagrams' paper, fading out to the left. */
+.pjx-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(var(--ink) / 0.14) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to left, #000 10%, transparent 75%);
+}
+
+.pjx-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px 40px;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  gap: 20px 56px;
+  flex-wrap: wrap;
 }
 
-.pji-lead {
-  max-width: 340px;
+.pjx-title {
   margin: 0;
-  color: rgb(var(--ink-3));
+  font-size: clamp(46px, 8vw, 104px);
+  font-weight: 640;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
-.pji-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.pjx-title .serif {
+  display: inline-block;
+  padding-right: 0.08em;
+  font-size: 1.08em;
+  color: rgb(var(--accent));
+  text-shadow: 0 0 40px rgb(var(--accent) / 0.35);
 }
 
-.pji-skeleton {
-  height: 360px;
-  border-radius: var(--radius-lg);
+.pjx-lead {
+  max-width: 380px;
+  margin: 0 0 10px;
+  color: rgb(var(--ink-2));
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.pji-card {
+.pjx-filter {
   display: flex;
-  flex-direction: column;
-  height: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.pjx-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
   border: 1px solid rgb(var(--line));
-  border-radius: var(--radius-lg);
-  background: rgb(var(--card));
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+  border-radius: 999px;
+  background: rgb(var(--card) / 0.6);
+  color: rgb(var(--ink-2));
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.pji-card:hover {
-  transform: translateY(-3px);
-  border-color: rgb(var(--accent) / 0.35);
-  box-shadow: var(--shadow-lg);
+.pjx-filter button:hover {
+  border-color: rgb(var(--ink) / 0.4);
+  color: rgb(var(--ink));
 }
 
-.pji-card:focus-visible {
+.pjx-filter button[aria-pressed="true"] {
+  border-color: rgb(var(--accent));
+  background: rgb(var(--accent) / 0.12);
+  color: rgb(var(--ink));
+}
+
+.pjx-filter b {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--accent));
+}
+
+.pjx-filter button:focus-visible,
+.pjx-row:focus-visible,
+.pjx-spot-name a:focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
-.pji-cover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
+.pjx-body {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.pjx-skeleton {
+  height: 420px;
+  border-radius: var(--radius-lg);
+}
+
+/* Shared: the stack as a quiet mono run. */
+.pjx-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: rgb(var(--ink-3));
+}
+
+.pjx-stack > *::before {
+  content: "+ ";
+  color: rgb(var(--tone));
+}
+
+/* ── Visuals: a stack diagram, or a screenshot in a window ── */
+
+.stackd {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stackd-dot {
+  fill: rgb(var(--ink) / 0.12);
+}
+
+.stackd-edge {
+  fill: none;
+  stroke: rgb(var(--tone) / 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+}
+
+.stackd-node rect {
+  fill: rgb(var(--card));
+  stroke: rgb(var(--line));
+}
+
+.stackd-node text,
+.stackd-hub text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-anchor: middle;
+  fill: rgb(var(--ink-2));
+}
+
+.stackd-hub rect {
+  fill: rgb(var(--tone) / 0.12);
+  stroke: rgb(var(--tone) / 0.7);
+}
+
+.stackd--compact .stackd-node text {
+  font-size: 20px;
+}
+
+.stackd-hub text {
+  font-size: 16px;
+  font-weight: 600;
+  fill: rgb(var(--ink));
+}
+
+/* The one bit of motion: edges flow while a visitor points at a project. */
+.pjx-row:hover .stackd-edge,
+.pjx-row:focus-visible .stackd-edge,
+.pjx-spot:hover .stackd-edge,
+.pjd-diagram:hover .stackd-edge {
+  animation: stackd-flow 1.4s linear infinite;
+}
+
+@keyframes stackd-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.pjx-window {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: rgb(var(--card));
+  box-shadow: var(--shadow-lg);
+}
+
+.pjx-window-bar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
   border-bottom: 1px solid rgb(var(--line));
   background: rgb(var(--surface));
-  overflow: hidden;
 }
 
-.pji-cover img {
+.pjx-window-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--ink) / 0.18);
+}
+
+.pjx-window img {
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s var(--ease);
 }
 
-.pji-card:hover .pji-cover img {
-  transform: scale(1.04);
+/* ── Spotlight: the first project, given room ── */
+
+.pjx-spot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(24px, 3.5vw, 48px);
+  border: 1px solid rgb(var(--tone) / 0.35);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 80% at 100% 50%, rgb(var(--tone) / 0.1), transparent 70%),
+    rgb(var(--card));
+  box-shadow: var(--shadow);
 }
 
-.pji-mark {
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  color: rgb(var(--accent) / 0.85);
-}
-
-.pji-shots {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgb(5 5 5 / 0.72);
-  color: #fff;
-  font-size: 11px;
-}
-
-.pji-body {
+.pjx-rank {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px 20px 16px;
-}
-
-.pji-body .pj-meta {
-  margin-bottom: 6px;
-  font-size: 11.5px;
-}
-
-.pji-name {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-
-.pji-desc {
-  display: -webkit-box;
-  margin: 8px 0 16px;
-  font-size: 14px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 13px;
   color: rgb(var(--ink-3));
+}
+
+.pjx-rank span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgb(var(--tone) / 0.14);
+  color: rgb(var(--tone));
+  font-weight: 600;
+}
+
+.pjx-spot-name {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.pjx-spot-name a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.pjx-spot-desc {
+  max-width: 52ch;
+  margin: 18px 0 20px;
+  color: rgb(var(--ink-2));
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+.pjx-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pjx-spot-visual {
+  display: block;
+  border-radius: 18px;
+}
+
+.pjx-spot-compact {
+  display: none;
+}
+
+/* ── Ranked rows ── */
+
+.pjx-rows {
+  list-style: none;
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(var(--line));
+}
+
+.pjx-rows > li {
+  border-bottom: 1px solid rgb(var(--line));
+}
+
+.pjx-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(22px, 3vw, 34px) clamp(8px, 1.5vw, 20px);
+  border-radius: 20px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease);
+}
+
+.pjx-row:hover {
+  background: rgb(var(--tone) / 0.06);
+}
+
+.pjx-row-n {
+  align-self: start;
+  padding-top: 10px;
+  font-size: 14px;
+  color: rgb(var(--tone));
+  font-weight: 600;
+}
+
+.pjx-row-name {
+  display: block;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  transition: color 0.2s ease;
+}
+
+.pjx-row:hover .pjx-row-name {
+  color: rgb(var(--tone));
+}
+
+.pjx-row-desc {
+  display: -webkit-box;
+  max-width: 62ch;
+  margin: 10px 0 14px;
+  overflow: hidden;
+  color: rgb(var(--ink-2));
+  font-size: 15.5px;
+  line-height: 1.55;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.pji-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid rgb(var(--line));
-  font-size: 11.5px;
-  color: rgb(var(--ink-3));
+.pjx-row-visual {
+  display: block;
+  padding: 10px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 16px;
+  background: rgb(var(--surface) / 0.7);
+  transition: border-color 0.3s ease;
 }
 
-.pji-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgb(var(--accent));
+.pjx-row-visual .pjx-window {
+  box-shadow: none;
 }
 
-.pji-go svg {
-  width: 13px;
-  height: 13px;
-  transition: transform 0.25s var(--ease);
+.pjx-row:hover .pjx-row-visual {
+  border-color: rgb(var(--tone) / 0.5);
 }
 
-.pji-card:hover .pji-go svg {
-  transform: translateX(3px);
+.pjx-more {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+.pjx-more-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.pjx-more .pjx-rows {
+  margin-top: 16px;
+}
+
+.pjx-rows--small .pjx-row-name {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.pjx-rows--small .pjx-row {
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 220px);
+}
+
+.pjx-empty {
+  padding: 48px 0;
+  color: rgb(var(--ink-2));
+}
+
+/* Detail page: the diagram where screenshots would be. */
+.pjd-diagram {
+  margin-bottom: 28px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid rgb(var(--tone) / 0.3);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 80% at 50% 50%, rgb(var(--tone) / 0.08), transparent 70%),
+    rgb(var(--card));
+}
+
+.pjd-diagram .stackd {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .pjx-spot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pjx-row,
+  .pjx-rows--small .pjx-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .pjx-row-visual {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .pjx-row,
+  .pjx-rows--small .pjx-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pjx-row-n {
+    padding-top: 0;
+  }
+
+  .pjx-row-visual {
+    grid-column: auto;
+  }
+
+  .pjx-spot-full {
+    display: none;
+  }
+
+  .pjx-spot-compact {
+    display: block;
+  }
+
+  /* Small screens: the full diagram's labels need a larger size to stay readable. */
+  .stackd:not(.stackd--compact) .stackd-node text {
+    font-size: 17px;
+  }
+
+  .stackd-hub text {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stackd-edge {
+    animation: none !important;
+  }
+
+  .pjx-row {
+    transition: none;
+  }
 }
 
 /* ── Detail ─────────────────────────────────────────────────────────────── */
@@ -1385,11 +1716,6 @@
     padding-top: 18px;
   }
 
-  /* On a phone the index grid already lists everything. */
-  .pj--index .pjs {
-    display: none;
-  }
-
   .pjs-panel {
     position: static;
     max-height: none;
@@ -1506,9 +1832,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iz-stage > img,
-  .pji-card,
-  .pji-cover img {
+  .iz-stage > img {
     transition: none;
   }
 }

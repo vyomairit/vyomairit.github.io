@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useThemeStore } from "../stores/useThemeStore";
 import { useAssistantStore } from "../stores/useAssistantStore";
@@ -7,7 +7,6 @@ import GhostMark from "./GhostMark";
 
 const NAV = [
   { hash: "capabilities", label: "Capabilities" },
-  { hash: "work", label: "Projects" },
   { hash: "experience", label: "Experience" },
   { hash: "writing", label: "Writing" },
   { hash: "contact", label: "Contact" },
@@ -18,7 +17,7 @@ const useActiveSection = (enabled: boolean) => {
   const [active, setActive] = useState("");
   useEffect(() => {
     if (!enabled) return;
-    const ids = ["capabilities", "work", "about", "experience", "toolbox", "credentials", "writing", "contact"];
+    const ids = ["capabilities", "about", "experience", "toolbox", "credentials", "writing", "contact"];
     const seen = new Map<string, boolean>();
     const io = new IntersectionObserver(
       (entries) => {
@@ -84,7 +83,7 @@ const SiteNav = () => {
 
   return (
     // `on-hero` lets the nav take the hero's dark tones while it floats over it.
-    <header className={`nav${onHome ? " on-hero" : ""}${scrolled ? " is-scrolled" : ""}${sheet ? " is-sheet" : ""}`}>
+    <header className={`nav${onHome || pathname === "/projects" ? " on-hero" : ""}${scrolled ? " is-scrolled" : ""}${sheet ? " is-sheet" : ""}`}>
       <div className="container nav-inner">
         <Link to="/" className="nav-brand" onClick={() => setSheet(false)} aria-label="Deepak Singh Rajput — home">
           <GhostMark className="nav-ghost" />
@@ -95,12 +94,17 @@ const SiteNav = () => {
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          {NAV.map((n) =>
-            sectionLink(n.hash, n.label, {
-              // The Projects item also stays lit on the /projects pages.
-              className: active === n.hash || (n.hash === "work" && onProjects) ? "is-active" : undefined,
-            })
-          )}
+          {NAV.map((n) => (
+            <Fragment key={n.hash}>
+              {sectionLink(n.hash, n.label, { className: active === n.hash ? "is-active" : undefined })}
+              {/* Projects live on their own page, after What I do. */}
+              {n.hash === "capabilities" && (
+                <Link to="/projects" className={onProjects ? "is-active" : undefined}>
+                  Projects
+                </Link>
+              )}
+            </Fragment>
+          ))}
           <Link to="/resume" className={pathname === "/resume" ? "is-active" : undefined}>
             Resume
           </Link>
@@ -136,7 +140,16 @@ const SiteNav = () => {
 
       <div id="nav-sheet" className="nav-sheet" hidden={!sheet}>
         <div className="container">
-          {NAV.map((n) => sectionLink(n.hash, n.label, { onClick: () => setSheet(false) }))}
+          {NAV.map((n) => (
+            <Fragment key={n.hash}>
+              {sectionLink(n.hash, n.label, { onClick: () => setSheet(false) })}
+              {n.hash === "capabilities" && (
+                <Link to="/projects" onClick={() => setSheet(false)}>
+                  Projects
+                </Link>
+              )}
+            </Fragment>
+          ))}
           <Link to="/resume" onClick={() => setSheet(false)}>
             Resume
           </Link>
