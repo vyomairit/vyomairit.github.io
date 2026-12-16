@@ -7,7 +7,6 @@ import Preloader from "./components/Preloader";
 import ScrollRail from "./components/ScrollRail";
 import Hero from "./sections/Hero";
 import Capabilities from "./sections/Capabilities";
-import Work from "./sections/Work";
 import About from "./sections/About";
 import Journey from "./sections/Journey";
 import Toolbox from "./sections/Toolbox";
@@ -48,7 +47,7 @@ export const SiteShell = () => {
 const Home = () => {
   const { hash } = useLocation();
 
-  // Arriving from another route with a hash (/#work) — React Router doesn't
+  // Arriving from another route with a hash (/#experience) — React Router doesn't
   // scroll to anchors, so do it once the sections have rendered.
   useEffect(() => {
     if (!hash) {
@@ -63,7 +62,6 @@ const Home = () => {
     <>
       <Hero />
       <Capabilities />
-      <Work />
       <About />
       <Journey />
       <Toolbox />

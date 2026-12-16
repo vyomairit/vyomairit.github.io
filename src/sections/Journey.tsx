@@ -25,7 +25,7 @@ const Journey = () => {
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
         <SectionHead
-          index="04"
+          index="03"
           label="Experience"
           id="experience-title"
           title={

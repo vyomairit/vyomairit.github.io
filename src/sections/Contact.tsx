@@ -60,7 +60,7 @@ const Contact = ({ variant = "section" }: ContactProps) => {
             <p className="eyebrow">
               {!isCard && (
                 <>
-                  <span className="section-index">08</span>
+                  <span className="section-index">07</span>
                   <span className="section-rule" aria-hidden="true" />
                 </>
               )}
@@ -101,8 +101,8 @@ const Contact = ({ variant = "section" }: ContactProps) => {
               ))}
               <li>
                 {isCard ? (
-                  <Link to="/#work" className="link-u">
-                    Selected work
+                  <Link to="/projects" className="link-u">
+                    Projects
                   </Link>
                 ) : (
                   <Link to="/resume" className="link-u">
