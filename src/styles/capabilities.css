@@ -1,408 +1,365 @@
-/* ── What I do: capability bento ─────────────────────────────────────────
-   Six-column grid: wide cards span four, the rest two. Each card reads its
-   accent from --tone (set inline by Capabilities.tsx). Hover uses the
-   `translate` property so it never fights the reveal's `transform`. */
+/* ── What I do: layer list + system map ───────────────────────────────────
+   Left: the layers as a tab list. Right: one architecture drawing on a dark
+   blueprint panel (dark in both themes, see index.css), sticky on wide
+   screens. The active layer reads its colour from --tone. */
 
-.caps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.caps2-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
 }
 
-.cap {
+/* ── Layer list ── */
+
+.caps2-layers {
+  border-top: 1px solid rgb(var(--line));
+}
+
+.caps2-layer {
   position: relative;
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  min-width: 0;
-  padding: clamp(22px, 2.4vw, 32px);
-  border: 1px solid rgb(var(--line));
-  border-radius: var(--radius-lg);
-  background: rgb(var(--card));
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: translate 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+  border-bottom: 1px solid rgb(var(--line));
 }
 
-/* Soft tone glow in the corner, brighter on hover. */
-.cap::before {
+/* A tone bar grows down the left edge of the open layer. */
+.caps2-layer::before {
   content: "";
   position: absolute;
-  inset: auto -30% -60% auto;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--tone) / 0.14), transparent);
-  opacity: 0.6;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--tone));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s var(--ease);
 }
 
-.cap:hover {
-  translate: 0 -3px;
-  border-color: rgb(var(--tone) / 0.45);
+.caps2-layer.is-on::before {
+  transform: scaleY(1);
+}
+
+.caps2-tab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 4px 18px 20px;
+  border: 0;
+  background: none;
+  color: rgb(var(--ink-3));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.caps2-tab-name {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.caps2-tab-kicker {
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.caps2-tab:hover,
+.caps2-layer.is-on .caps2-tab {
+  color: rgb(var(--ink));
+}
+
+.caps2-layer.is-on .caps2-tab-kicker {
+  color: rgb(var(--tone));
+}
+
+.caps2-tab:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.caps2-detail {
+  padding: 0 4px 22px 20px;
+  animation: caps2-open 0.4s var(--ease);
+}
+
+.caps2-detail > p:first-child {
+  max-width: 54ch;
+  margin: 0;
+  color: rgb(var(--ink-2));
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.caps2-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+
+.caps2-stack li {
+  padding: 4px 10px;
+  border: 1px solid rgb(var(--tone) / 0.35);
+  border-radius: 999px;
+  background: rgb(var(--tone) / 0.07);
+  color: rgb(var(--ink));
+}
+
+.caps2-where {
+  margin: 16px 0 0;
+  color: rgb(var(--ink-2));
+  font-size: 14px;
+}
+
+.caps2-where-label {
+  margin-right: 8px;
+  color: rgb(var(--tone));
+  font-weight: 600;
+}
+
+@keyframes caps2-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ── The blueprint panel ── */
+
+.caps2-stage {
+  position: sticky;
+  top: 96px;
+  padding: 14px 16px 16px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgb(59 10 107 / 0.5), transparent 70%),
+    radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1.3px) 0 0 / 20px 20px,
+    rgb(var(--bg));
+  color: rgb(var(--ink));
   box-shadow: var(--shadow-lg);
 }
 
-.cap:hover::before {
-  opacity: 1;
-}
-
-.cap--wide {
-  grid-column: span 4;
-}
-
-.cap--split {
-  flex-direction: row-reverse;
-  align-items: flex-end;
-}
-
-.cap--split .cap-visual {
-  flex: 1 1 48%;
-}
-
-.cap--split .cap-copy {
-  flex: 1 1 52%;
-}
-
-.cap-n {
+.caps2-stage-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
   font-size: 12px;
   color: rgb(var(--ink-3));
 }
 
-.cap--split .cap-n {
-  position: absolute;
-  top: clamp(22px, 2.4vw, 32px);
-  left: clamp(22px, 2.4vw, 32px);
+.caps2-stage-now {
+  color: rgb(var(--tone));
 }
 
-.cap-visual {
+.caps2-legend {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 140px;
+  gap: 22px;
+  margin: 8px 4px 0;
+  font-size: 11.5px;
+  color: rgb(var(--ink-3));
 }
 
-.cap-copy {
-  margin-top: auto;
+.caps2-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 1.5px dashed rgb(var(--tone));
 }
 
-.cap-title {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 620;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+.caps2-legend-trace::before {
+  border-top-style: dotted !important;
+  border-top-color: rgb(var(--teal)) !important;
 }
 
-.cap-body {
-  margin: 10px 0 0;
-  color: rgb(var(--ink-2));
-  font-size: 15px;
-  line-height: 1.6;
-}
+/* ── The map ── */
 
-.cap-chips {
-  margin-top: 18px;
-}
-
-/* ── Visual: agent graph ── */
-
-.cap-graph {
+.sysmap {
+  display: block;
   width: 100%;
-  max-width: 520px;
   height: auto;
   overflow: visible;
 }
 
-.cap-edge {
-  fill: none;
-  stroke: rgb(var(--tone) / 0.6);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 6;
-  stroke-linecap: round;
-  animation: cap-flow 1.6s linear infinite;
-}
-
-.cap-node rect {
-  fill: rgb(var(--surface));
+.sm-band rect {
+  fill: rgb(var(--ink) / 0.025);
   stroke: rgb(var(--line));
+  transition: fill 0.35s ease, stroke 0.35s ease;
+  cursor: pointer;
 }
 
-.cap-node text {
-  fill: rgb(var(--ink-2));
+.sm-band-label {
   font-family: var(--font-mono);
-  font-size: 15px;
-  text-anchor: middle;
+  font-size: 11px;
+  fill: rgb(var(--ink-3));
+  pointer-events: none;
 }
 
-.cap-hub rect {
-  fill: rgb(var(--tone) / 0.1);
+.sm-band.is-on rect {
+  fill: rgb(var(--tone) / 0.08);
   stroke: rgb(var(--tone) / 0.55);
 }
 
-.cap-hub text {
-  fill: rgb(var(--ink));
-  font-weight: 600;
+.sm-band.is-on .sm-band-label {
+  fill: rgb(var(--tone));
 }
 
-@keyframes cap-flow {
+.sm-rail rect {
+  fill: rgb(var(--ink) / 0.025);
+  stroke: rgb(var(--line));
+  cursor: pointer;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.sm-rail text {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-anchor: middle;
+  fill: rgb(var(--ink-3));
+  pointer-events: none;
+}
+
+.sm-tap {
+  stroke: rgb(var(--ink) / 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+
+.sm-rail.is-on rect {
+  fill: rgb(var(--tone) / 0.1);
+  stroke: rgb(var(--tone) / 0.6);
+}
+
+.sm-rail.is-on text {
+  fill: rgb(var(--tone));
+}
+
+.sm-rail.is-on .sm-tap {
+  stroke: rgb(var(--tone));
+  stroke-width: 1.5;
+  animation: sm-flow 1.2s linear infinite;
+}
+
+.sm-edge {
+  fill: none;
+  stroke: rgb(var(--ink) / 0.22);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.sm-edge.is-on {
+  stroke: rgb(var(--tone));
+  stroke-width: 1.8;
+  animation: sm-flow 1s linear infinite;
+}
+
+@keyframes sm-flow {
   to {
-    stroke-dashoffset: -18;
+    stroke-dashoffset: -16;
   }
 }
 
-/* ── Visual: retrieval steps ── */
+.sm-node {
+  cursor: pointer;
+}
 
-.cap-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
+.sm-node rect {
+  fill: rgb(var(--card));
+  stroke: rgb(var(--line));
+  transition: fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease;
+}
+
+.sm-node text {
+  font-family: var(--font-mono);
   font-size: 12.5px;
+  text-anchor: middle;
+  fill: rgb(var(--ink-3));
+  pointer-events: none;
+  transition: fill 0.3s ease;
 }
 
-.cap-steps li {
-  position: relative;
-  padding: 7px 12px 7px 26px;
-  border-radius: 10px;
-  color: rgb(var(--ink-2));
-  animation: cap-step 5s var(--ease) infinite;
-  animation-delay: calc(var(--d, 0) * 0.8s);
+.sm-node.is-legacy rect {
+  stroke-dasharray: 3 3;
 }
 
-.cap-steps li::before {
-  content: "";
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: rgb(var(--tone));
+.sm-node.is-on rect {
+  stroke: rgb(var(--tone) / 0.8);
 }
 
-.cap-steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 13.5px;
-  top: calc(50% + 6px);
-  height: calc(100% - 6px);
-  width: 1px;
-  background: rgb(var(--line));
+.sm-node.is-on text {
+  fill: rgb(var(--ink));
 }
 
-@keyframes cap-step {
-  0%,
-  22%,
-  100% {
-    background: transparent;
-  }
-  6%,
-  16% {
-    background: rgb(var(--tone) / 0.12);
-    color: rgb(var(--ink));
-  }
+.sm-node.is-on.is-hub rect {
+  fill: rgb(var(--tone) / 0.2);
+  stroke: rgb(var(--tone));
 }
 
-/* ── Visual: code ── */
-
-.cap-code {
-  width: 100%;
-  margin: 0;
-  padding: 16px 18px;
-  border: 1px solid rgb(var(--line));
-  border-radius: var(--radius);
-  background: rgb(var(--surface));
-  color: rgb(var(--ink-2));
-  font-size: 12.5px;
-  line-height: 1.75;
-  white-space: pre;
-  overflow-x: auto;
+/* The sweep: on first view, each band lights in turn from data upward. */
+.caps2-stage.is-sweeping .sm-band rect {
+  animation: sm-sweep 0.9s var(--ease) both;
+  animation-delay: calc(var(--i) * 0.32s);
 }
 
-.cap-code .c {
-  color: rgb(var(--ink-3));
-}
-
-.cap-code .k {
-  color: rgb(var(--tone));
-  font-weight: 600;
-}
-
-.cap-code .d,
-.cap-code .f {
-  color: rgb(var(--accent));
-}
-
-.cap-code .t,
-.cap-code .n {
-  color: rgb(var(--rose));
-}
-
-.cap-code .arrow {
-  color: rgb(var(--tone));
-}
-
-/* ── Visual: governed flow ── */
-
-.cap-flow {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 18px;
-  font-size: 12.5px;
-}
-
-/* Left to right, then down. Each stop is a pill with an arrow to the next;
-   the last stop spans both columns: the human at the end of the line. */
-.cap-flow li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 999px;
-  background: rgb(var(--surface));
-  color: rgb(var(--ink-2));
-  white-space: nowrap;
-}
-
-.cap-flow li:nth-child(odd):not(:last-child)::after {
-  content: "→";
-  position: absolute;
-  right: -15px;
-  color: rgb(var(--tone));
-}
-
-.cap-flow li:nth-child(even)::after {
-  content: "↙";
-  position: absolute;
-  bottom: -21px;
-  left: -12px;
-  color: rgb(var(--tone));
-}
-
-.cap-flow li:last-child {
-  grid-column: 1 / -1;
-  border-color: rgb(var(--tone) / 0.55);
-  background: rgb(var(--tone) / 0.1);
-  color: rgb(var(--ink));
-  font-weight: 600;
-}
-
-.cap-flow li:first-child {
-  color: rgb(var(--ink));
-  font-weight: 600;
-}
-
-/* ── Visual: trace waterfall ── */
-
-.cap-trace {
-  width: 100%;
-  display: grid;
-  gap: 9px;
-}
-
-.cap-span {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: rgb(var(--ink-3));
-}
-
-.cap-span-track {
-  display: block;
-  height: 8px;
-  border-radius: 999px;
-  background: rgb(var(--line) / 0.6);
-  overflow: hidden;
-}
-
-.cap-span-track i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: rgb(var(--tone) / 0.75);
-  transform-origin: left;
-  animation: cap-bar 4s var(--ease) infinite;
-  animation-delay: calc(var(--d, 0) * 0.35s);
-}
-
-@keyframes cap-bar {
-  0% {
-    transform: scaleX(0);
-  }
-  25%,
-  85% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0.4;
+@keyframes sm-sweep {
+  40% {
+    fill: rgb(var(--tone) / 0.16);
+    stroke: rgb(var(--tone) / 0.8);
   }
 }
 
 /* ── Responsive ── */
 
 @media (max-width: 960px) {
-  .caps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cap,
-  .cap--wide {
-    grid-column: span 1;
-  }
-
-  .cap--wide {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 760px) {
-  .caps {
+  .caps2-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .cap--wide {
-    grid-column: span 1;
-  }
-
-  .cap--split {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cap--split .cap-n {
+  /* The map leads on narrow screens, the list follows. */
+  .caps2-stage {
     position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .caps2-tab {
+    flex-direction: column;
+    gap: 4px;
   }
 
-  /* The graph scales down with the card; keep its labels readable. */
-  .cap-node text {
-    font-size: 19px;
+  .caps2-tab-kicker {
+    white-space: normal;
+  }
+
+  .caps2-legend {
+    flex-direction: column;
+    gap: 6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cap-edge,
-  .cap-steps li,
-  .cap-span-track i {
+  .sm-edge.is-on,
+  .sm-rail.is-on .sm-tap,
+  .caps2-stage.is-sweeping .sm-band rect,
+  .caps2-detail {
     animation: none;
   }
 
-  .cap {
+  .caps2-layer::before {
     transition: none;
   }
 }
