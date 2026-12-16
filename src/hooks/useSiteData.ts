@@ -140,8 +140,8 @@ export const useSiteData = () => {
   }, [experience.data]);
 
   // Projects run by priority (1 first; the API already sorts this way, the
-  // sort here only guards an older backend). The first FEATURED_COUNT are the
-  // featured cards; every one has a page at /projects/:slug.
+  // sort here only guards an older backend). The first FEATURED_COUNT are marked
+  // Featured on /projects; every one has a page at /projects/:slug.
   const { allProjects, featured, moreProjects } = useMemo(() => {
     const live = projects.data
       .filter((p) => p.active !== false)

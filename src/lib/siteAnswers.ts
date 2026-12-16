@@ -44,7 +44,7 @@ const whatHeBuilds: Builder = ({ featured }) => {
       "Systems he's shipped:",
       bullets(featured.map((p) => `**${p.name}**: ${firstSentence(p.description)}`)),
       "",
-      "More detail in [Selected work](#work).",
+      "More detail on the [projects page](/projects).",
     );
   }
   return lines.join("\n");

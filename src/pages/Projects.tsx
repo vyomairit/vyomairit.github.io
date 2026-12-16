@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { ArrowRight, ArrowUpRight, Close, Search } from "../components/Icons";
 import ScreenshotCarousel from "../components/ScreenshotCarousel";
+import StackDiagram from "../components/StackDiagram";
+import { tone } from "../lib/style";
 import { FEATURED_COUNT, useSiteData } from "../hooks/useSiteData";
 import type { SiteProject } from "../hooks/useSiteData";
 import { getReadme, getRepoMeta, parseRepo } from "../lib/github";
@@ -12,14 +14,6 @@ import type { ReadmeResult, RepoMeta, RepoRef } from "../lib/github";
 import "../styles/projects.css";
 
 const usable = (url: string | null | undefined): url is string => /^https?:\/\//.test(url ?? "");
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter((w) => /^[A-Za-z0-9]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -185,69 +179,184 @@ const Sidebar = ({ projects, loading, active }: SidebarProps) => {
   );
 };
 
-// ─── Index: every project as a card ───────────────────────────────────────────
+// ─── Index: a spotlight, then the rest in rank order ─────────────────────────
+
+const TONES = ["teal", "indigo", "amber", "rose"] as const;
+const toneOf = (rank: number) => tone(TONES[(rank - 1) % TONES.length] ?? "teal");
+
+/** A project's picture: its first screenshot in a window frame, or its stack as a diagram. */
+const Visual = ({ project, compact = false }: { project: SiteProject; compact?: boolean }) =>
+  project.image_url[0] ? (
+    <span className="pjx-window">
+      <span className="pjx-window-bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <img src={project.image_url[0]} alt={`${project.name} screenshot`} loading="lazy" />
+    </span>
+  ) : (
+    <StackDiagram name={project.name} technologies={project.technologies} compact={compact} />
+  );
+
+/** The technologies most projects share, for the filter row. */
+const topStack = (projects: SiteProject[], count = 6) => {
+  const tally = new Map<string, number>();
+  projects.forEach((p) => p.technologies.forEach((t) => tally.set(t, (tally.get(t) ?? 0) + 1)));
+  return [...tally.entries()]
+    .filter(([, n]) => n > 1)
+    .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
+    .slice(0, count)
+    .map(([t]) => t);
+};
+
+const Spotlight = ({ project }: { project: SiteProject }) => {
+  const href = `/projects/${project.slug}`;
+  const code = usable(project.github_url) ? project.github_url : null;
+  return (
+    <article className="pjx-spot" style={toneOf(1)}>
+      <div className="pjx-spot-copy">
+        <p className="pjx-rank mono">
+          <span>01</span> Start here
+        </p>
+        <h2 className="pjx-spot-name">
+          <Link to={href}>{project.name}</Link>
+        </h2>
+        <p className="pjx-spot-desc">{paragraphs(project.description)[0] ?? project.description}</p>
+        <ul className="pjx-stack mono" aria-label="Stack">
+          {project.technologies.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="pjx-spot-actions">
+          <Link to={href} className="btn btn-primary">
+            Open project <ArrowRight />
+          </Link>
+          {code && (
+            <a href={code} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <FontAwesomeIcon icon={faGithub} /> Code
+            </a>
+          )}
+        </div>
+      </div>
+      <Link to={href} className="pjx-spot-visual" tabIndex={-1} aria-hidden="true">
+        {/* Phones get the compact diagram; the full one's labels get too small there. */}
+        <span className="pjx-spot-full">
+          <Visual project={project} />
+        </span>
+        <span className="pjx-spot-compact">
+          <Visual project={project} compact />
+        </span>
+      </Link>
+    </article>
+  );
+};
+
+const Row = ({ project, rank }: { project: SiteProject; rank: number }) => (
+  <li style={toneOf(rank)}>
+    <Link to={`/projects/${project.slug}`} className="pjx-row">
+      <span className="pjx-row-n mono">{pad(rank)}</span>
+      <span className="pjx-row-copy">
+        <span className="pjx-row-name">{project.name}</span>
+        <span className="pjx-row-desc">{paragraphs(project.description)[0] ?? project.description}</span>
+        <span className="pjx-stack mono">
+          {project.technologies.slice(0, 5).map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </span>
+      </span>
+      <span className="pjx-row-visual" aria-hidden="true">
+        <Visual project={project} compact />
+      </span>
+    </Link>
+  </li>
+);
 
 const ProjectIndex = ({ projects, loading }: { projects: SiteProject[]; loading: boolean }) => {
   useDocumentTitle("Projects · Deepak Singh Rajput");
-  return (
-    <div className="pji">
-      <nav className="pj-crumb mono" aria-label="Breadcrumb">
-        <Link to="/">~</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">projects</span>
-      </nav>
+  const [filter, setFilter] = useState<string | null>(null);
+  const stack = useMemo(() => topStack(projects), [projects]);
+  const ranked = projects.map((p, i) => ({ p, rank: i + 1 }));
+  const shown = filter ? ranked.filter(({ p }) => p.technologies.includes(filter)) : ranked;
+  const [first, ...rest] = shown;
+  const spotlight = !filter && first ? first : null;
+  const listed = spotlight ? rest : shown;
+  const featured = listed.filter(({ rank }) => rank <= FEATURED_COUNT);
+  const more = listed.filter(({ rank }) => rank > FEATURED_COUNT);
 
-      <header className="pji-head">
-        <div>
-          <p className="pj-meta mono">
-            <span className="pj-n">{pad(projects.length)}</span>
-            <span>Projects</span>
-          </p>
-          <h1 className="pj-title">
-            Everything I've <span className="serif">built</span>
-          </h1>
+  return (
+    <div className="pjx">
+      <header className="pjx-stage">
+        <div className="container pjx-stage-inner">
+          <nav className="pj-crumb mono" aria-label="Breadcrumb">
+            <Link to="/">~</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">projects</span>
+          </nav>
+          <div className="pjx-head">
+            <h1 className="pjx-title">
+              Systems I've <span className="serif">shipped</span>
+            </h1>
+            <p className="pjx-lead">
+              Agents, retrieval and the apps around them, in the order I'd walk you through them. Each one opens with
+              its write-up and the README from GitHub.
+            </p>
+          </div>
+
+          {stack.length > 0 && (
+            <div className="pjx-filter" role="group" aria-label="Filter by technology">
+              <button type="button" aria-pressed={!filter} onClick={() => setFilter(null)}>
+                All <b className="mono">{projects.length}</b>
+              </button>
+              {stack.map((t) => (
+                <button key={t} type="button" aria-pressed={filter === t} onClick={() => setFilter(filter === t ? null : t)}>
+                  {t}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-        <p className="pji-lead">
-          Pick one for its screenshots, the full write-up and the README straight from GitHub.
-        </p>
       </header>
 
-      <ul className="pji-grid">
-        {loading && !projects.length
-          ? Array.from({ length: 6 }, (_, i) => <li key={i} className="skeleton pji-skeleton" />)
-          : projects.map((p, i) => (
-              <li key={p.id}>
-                <Link to={`/projects/${p.slug}`} className="pji-card">
-                  <span className="pji-cover">
-                    {p.image_url[0] ? (
-                      <img src={p.image_url[0]} alt="" loading="lazy" />
-                    ) : (
-                      <span className="pji-mark" aria-hidden="true">
-                        {initials(p.name)}
-                      </span>
-                    )}
-                    {p.image_url.length > 1 && (
-                      <span className="pji-shots mono">{p.image_url.length} shots</span>
-                    )}
-                  </span>
-                  <span className="pji-body">
-                    <span className="pj-meta mono">
-                      <span className="pj-n">{pad(i + 1)}</span>
-                      <span>{p.technologies.slice(0, 2).join(" · ") || "Project"}</span>
-                    </span>
-                    <span className="pji-name">{p.name}</span>
-                    <span className="pji-desc">{p.description}</span>
-                    <span className="pji-foot mono">
-                      <span>{parseRepo(p.github_url) ? "README on GitHub" : i < FEATURED_COUNT ? "Featured" : "Project"}</span>
-                      <span className="pji-go">
-                        View <ArrowRight />
-                      </span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-      </ul>
+      <div className="container pjx-body">
+        {loading && !projects.length ? (
+          <div className="skeleton pjx-skeleton" aria-busy="true" />
+        ) : (
+          <>
+            {spotlight && <Spotlight project={spotlight.p} />}
+
+            {featured.length > 0 && (
+              <ol className="pjx-rows" aria-label={filter ? `Projects using ${filter}` : "Featured projects"}>
+                {featured.map(({ p, rank }) => (
+                  <Row key={p.id} project={p} rank={rank} />
+                ))}
+              </ol>
+            )}
+
+            {more.length > 0 && (
+              <section className="pjx-more" aria-labelledby="pjx-more-title">
+                <h2 id="pjx-more-title" className="pjx-more-title">
+                  Also built
+                </h2>
+                <ol className="pjx-rows pjx-rows--small">
+                  {more.map(({ p, rank }) => (
+                    <Row key={p.id} project={p} rank={rank} />
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {filter && shown.length === 0 && (
+              <p className="pjx-empty">
+                No project uses {filter} yet.{" "}
+                <button type="button" className="link-u" onClick={() => setFilter(null)}>
+                  Show all projects
+                </button>
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };
@@ -422,7 +531,13 @@ const ProjectDetail = ({ project, n, prev, next }: DetailProps) => {
         )}
       </header>
 
-      <ScreenshotCarousel key={project.slug} images={project.image_url} name={project.name} start={start} />
+      {project.image_url.length > 0 ? (
+        <ScreenshotCarousel key={project.slug} images={project.image_url} name={project.name} start={start} />
+      ) : (
+        <div className="pjd-diagram" style={toneOf(n)}>
+          <StackDiagram name={project.name} technologies={project.technologies} />
+        </div>
+      )}
 
       <div className="pjd-tabs" role="tablist" aria-label="Project details" onKeyDown={onTabKey}>
         <button
@@ -593,8 +708,10 @@ const ProjectsPage = () => {
   else if (projectsLoading) main = <div className="skeleton pj-loading" aria-busy="true" />;
   else main = <NotFound slug={slug} />;
 
+  if (!slug) return main;
+
   return (
-    <div className={`pj container${slug ? "" : " pj--index"}`}>
+    <div className="pj container">
       <Sidebar projects={allProjects} loading={projectsLoading} active={project} />
       <div className="pj-main">{main}</div>
     </div>

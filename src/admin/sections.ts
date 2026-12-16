@@ -83,7 +83,7 @@ export const SECTIONS: SectionConfig[] = [
         name: 'priority',
         label: 'Priority',
         type: 'number',
-        hint: '1 shows first; the top four are featured on the home page. Leave blank to keep the current order.',
+        hint: '1 shows first; the top four are marked Featured on the projects page. Leave blank to keep the current order.',
       },
     ],
   },
