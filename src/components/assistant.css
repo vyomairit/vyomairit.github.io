@@ -680,6 +680,20 @@
   pointer-events: none;
 }
 
+/* Narrow screens: step aside while the hero's ask console is visible. */
+@media (max-width: 760px) {
+  .ghost-dock {
+    transition: opacity 0.3s ease, translate 0.4s var(--ease);
+  }
+
+  .ghost-dock.is-tucked {
+    opacity: 0;
+    translate: 0 24px;
+    visibility: hidden;
+    transition: opacity 0.3s ease, translate 0.4s var(--ease), visibility 0s linear 0.4s;
+  }
+}
+
 .ghost {
   --ex: 0;
   --ey: 0;

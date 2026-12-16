@@ -121,13 +121,14 @@ const ProjectCard = ({ project, n }: CardProps) => {
 };
 
 const Work = () => {
-  const { featured, projectsLoading } = useSiteData();
+  const { featured, allProjects, projectsLoading } = useSiteData();
+  const total = allProjects.length;
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="container">
         <SectionHead
-          index="01"
+          index="02"
           label="Selected work"
           id="work-title"
           title={
@@ -135,7 +136,14 @@ const Work = () => {
               Systems I've <span className="serif">shipped</span>
             </>
           }
-          aside={<p>The {FEATURED_COUNT} projects I'd most like to talk about, straight from my CMS.</p>}
+          aside={
+            <p className="work-all-aside">
+              The {FEATURED_COUNT} projects I'd most like to talk about.{" "}
+              <Link to="/projects" className="link-u">
+                See all projects
+              </Link>
+            </p>
+          }
         />
       </div>
 
@@ -158,6 +166,18 @@ const Work = () => {
             </span>
             <span className="hs-hint mono">Scroll to browse →</span>
           </div>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="work-all" data-reveal>
+          <p>
+            <strong>{total > FEATURED_COUNT ? `${total} projects in all.` : "Every project, in depth."}</strong>{" "}
+            Screenshots, READMEs and the stack behind each one.
+          </p>
+          <Link to="/projects" className="btn btn-primary">
+            Browse all projects <ArrowRight />
+          </Link>
         </div>
       </div>
     </section>

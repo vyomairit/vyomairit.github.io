@@ -139,11 +139,14 @@ export const useSiteData = () => {
     };
   }, [experience.data]);
 
-  // The Work section shows the API's first FEATURED_COUNT active projects, in
-  // the API's order; the rest are listed under "More projects". Every one has a page at
-  // /projects/:slug.
+  // Projects run by priority (1 first; the API already sorts this way, the
+  // sort here only guards an older backend). The first FEATURED_COUNT are the
+  // featured cards; every one has a page at /projects/:slug.
   const { allProjects, featured, moreProjects } = useMemo(() => {
-    const live = projects.data.filter((p) => p.active !== false).map(withProjectImages);
+    const live = projects.data
+      .filter((p) => p.active !== false)
+      .map(withProjectImages)
+      .sort((a, b) => (a.priority ?? 100) - (b.priority ?? 100));
     const list: SiteProject[] = withSlugs(live.length || projects.loading ? live : fallbackProjects);
     return { allProjects: list, featured: list.slice(0, FEATURED_COUNT), moreProjects: list.slice(FEATURED_COUNT) };
   }, [projects.data, projects.loading]);
