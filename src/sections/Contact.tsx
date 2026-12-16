@@ -60,7 +60,7 @@ const Contact = ({ variant = "section" }: ContactProps) => {
             <p className="eyebrow">
               {!isCard && (
                 <>
-                  <span className="section-index">07</span>
+                  <span className="section-index">08</span>
                   <span className="section-rule" aria-hidden="true" />
                 </>
               )}
