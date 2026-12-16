@@ -229,7 +229,9 @@ const SectionEditor = ({ sectionKey }: { sectionKey: string | undefined }) => {
                     <input
                       id={field.name}
                       className="admin-input"
-                      type={field.type === 'date' ? 'date' : 'text'}
+                      type={field.type === 'date' ? 'date' : field.type === 'number' ? 'number' : 'text'}
+                      min={field.type === 'number' ? 1 : undefined}
+                      step={field.type === 'number' ? 1 : undefined}
                       value={String(form[field.name] ?? '')}
                       required={field.required}
                       placeholder={field.placeholder}

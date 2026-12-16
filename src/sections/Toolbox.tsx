@@ -64,7 +64,7 @@ const Toolbox = () => {
     <section id="toolbox" className="section section-alt" aria-labelledby="toolbox-title">
       <div className="container">
         <SectionHead
-          index="04"
+          index="05"
           label="Toolbox"
           id="toolbox-title"
           title={

@@ -6,8 +6,8 @@ import AiMenu from "./components/AiMenu";
 import Preloader from "./components/Preloader";
 import ScrollRail from "./components/ScrollRail";
 import Hero from "./sections/Hero";
+import Capabilities from "./sections/Capabilities";
 import Work from "./sections/Work";
-import Projects from "./sections/Projects";
 import About from "./sections/About";
 import Journey from "./sections/Journey";
 import Toolbox from "./sections/Toolbox";
@@ -62,8 +62,8 @@ const Home = () => {
   return (
     <>
       <Hero />
+      <Capabilities />
       <Work />
-      <Projects />
       <About />
       <Journey />
       <Toolbox />
