@@ -19,7 +19,12 @@ const AgentGraph = () => {
   ];
   const hub = { x: 260, y: 110 };
   return (
-    <svg className="cap-graph" viewBox="0 0 520 220" role="img" aria-label="Planner, retriever, MCP tools and validator agents around a LangGraph orchestrator">
+    <svg
+      className="cap-graph"
+      viewBox="0 0 520 220"
+      role="img"
+      aria-label="Planner, retriever, MCP tools and validator agents around a LangGraph orchestrator"
+    >
       {nodes.map((n) => (
         <path
           key={`e-${n.label}`}
@@ -47,7 +52,13 @@ const AgentGraph = () => {
 
 /** The retrieval path, one stage lighting up after another. */
 const RagSteps = () => {
-  const steps = ["query", "hybrid search · bm25 + dense", "rerank", "semantic cache", "grounded answer + sources"];
+  const steps = [
+    "query",
+    "hybrid search · bm25 + dense",
+    "rerank",
+    "semantic cache",
+    "grounded answer + sources",
+  ];
   return (
     <ol className="cap-steps mono" aria-label="Retrieval pipeline">
       {steps.map((s, i) => (
@@ -61,7 +72,10 @@ const RagSteps = () => {
 
 /** A legacy batch job and the BigQuery job that replaces it. */
 const Migration = () => (
-  <pre className="cap-code mono" aria-label="A Hive batch job rewritten as BigQuery SQL">
+  <pre
+    className="cap-code mono"
+    aria-label="A Hive batch job rewritten as BigQuery SQL"
+  >
     <span className="c">-- before · hive on mapr</span>
     {"\n"}
     <span className="k">INSERT OVERWRITE TABLE</span> sales{"\n"}
@@ -71,15 +85,25 @@ const Migration = () => (
     {"\n"}
     <span className="k">MERGE</span> mart.sales <span className="k">T</span>
     {"\n"}
-    <span className="k">USING</span> staging.sales <span className="k">S</span> …
+    <span className="k">USING</span> staging.sales <span className="k">S</span>{" "}
+    …
   </pre>
 );
 
 /** How a governed batch investigation moves through the platform. */
 const GovernedFlow = () => {
-  const stops = ["manifest v3", "pub/sub", "dataflow", "llm gateway", "human reviewer"];
+  const stops = [
+    "manifest v3",
+    "pub/sub",
+    "dataflow",
+    "llm gateway",
+    "human reviewer",
+  ];
   return (
-    <ul className="cap-flow mono" aria-label="Versioned manifest to Pub/Sub, Dataflow, the LLM gateway, then a human reviewer">
+    <ul
+      className="cap-flow mono"
+      aria-label="Versioned manifest to Pub/Sub, Dataflow, the LLM gateway, then a human reviewer"
+    >
       {stops.map((s) => (
         <li key={s}>{s}</li>
       ))}
@@ -97,12 +121,18 @@ const Trace = () => {
     { name: "check", at: 88, w: 12 },
   ];
   return (
-    <div className="cap-trace" role="img" aria-label="A trace waterfall: route, retrieve, rerank, generate, check">
+    <div
+      className="cap-trace"
+      role="img"
+      aria-label="A trace waterfall: route, retrieve, rerank, generate, check"
+    >
       {spans.map((s, i) => (
         <div key={s.name} className="cap-span">
           <span className="mono">{s.name}</span>
           <span className="cap-span-track">
-            <i style={{ marginLeft: `${s.at}%`, width: `${s.w}%`, ...delay(i) }} />
+            <i
+              style={{ marginLeft: `${s.at}%`, width: `${s.w}%`, ...delay(i) }}
+            />
           </span>
         </div>
       ))}
@@ -112,17 +142,45 @@ const Trace = () => {
 
 /** A FastMCP tool, the shape Dynamic Agent exposes its knowledge through. */
 const McpTool = () => (
-  <pre className="cap-code mono" aria-label="A tool exposed to agents through a FastMCP server">
+  <pre
+    className="cap-code mono"
+    aria-label="A tool exposed to agents through a FastMCP server"
+  >
     <span className="c"># tools any agent can call</span>
     {"\n"}
     <span className="d">@mcp.tool()</span>
     {"\n"}
-    <span className="k">def</span> <span className="f">search_knowledge</span>(query: <span className="t">str</span>){"\n"}
-    {"    "}-&gt; <span className="t">list</span>[<span className="t">Passage</span>]:{"\n"}
+    <span className="k">def</span> <span className="f">search_knowledge</span>
+    (query: <span className="t">str</span>){"\n"}
+    {"    "}-&gt; <span className="t">list</span>[
+    <span className="t">Passage</span>]:{"\n"}
     {"    "}
-    <span className="k">return</span> index.hybrid(query, k=<span className="n">8</span>)
+    <span className="k">return</span> index.hybrid(query, k=
+    <span className="n">8</span>)
   </pre>
 );
+
+/** The three layers of a product, front to back. */
+const StackLayers = () => {
+  const layers = [
+    { role: "front end", tech: "React · TypeScript" },
+    { role: "api", tech: "FastAPI · Pydantic" },
+    { role: "data", tech: "PostgreSQL · Redis" },
+  ];
+  return (
+    <ul
+      className="cap-layers mono"
+      aria-label="React and TypeScript on FastAPI and Pydantic, on PostgreSQL and Redis"
+    >
+      {layers.map((l) => (
+        <li key={l.role}>
+          <span>{l.role}</span>
+          <b>{l.tech}</b>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 type Cap = {
   title: string;
@@ -174,7 +232,7 @@ const CAPS: Cap[] = [
   {
     title: "Full-stack AI products",
     body: "Async FastAPI services with typed Pydantic contracts, React and TypeScript on the front, and PostgreSQL and Redis underneath.",
-    chips: ["FastAPI", "Pydantic", "React", "TypeScript", "PostgreSQL", "Redis"],
+    visual: <StackLayers />,
     size: "base",
     accent: "indigo",
   },
@@ -190,7 +248,11 @@ const CAPS: Cap[] = [
 ];
 
 const Capabilities = () => (
-  <section id="capabilities" className="section" aria-labelledby="capabilities-title">
+  <section
+    id="capabilities"
+    className="section"
+    aria-labelledby="capabilities-title"
+  >
     <div className="container">
       <SectionHead
         index="01"
@@ -203,8 +265,8 @@ const Capabilities = () => (
         }
         aside={
           <p>
-            The whole path: the data platform underneath, retrieval and agents on top, and the observability that keeps
-            them honest in production.
+            The whole path: the data platform underneath, retrieval and agents
+            on top, and the observability that keeps them honest in production.
           </p>
         }
       />
@@ -217,7 +279,6 @@ const Capabilities = () => (
             style={{ ...tone(c.accent), ...delay(i % 3) }}
             data-reveal
           >
-            <span className="cap-n mono">{String(i + 1).padStart(2, "0")}</span>
             {c.visual && <div className="cap-visual">{c.visual}</div>}
             <div className="cap-copy">
               <h3 className="cap-title">{c.title}</h3>

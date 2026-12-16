@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useThemeStore } from "../stores/useThemeStore";
 import { useAssistantStore } from "../stores/useAssistantStore";
@@ -32,14 +32,15 @@ const useActiveSection = (enabled: boolean) => {
       if (el) io.observe(el);
     });
     observeAll();
-    // Sections that render after data arrives (e.g. projects) join late.
+    // Sections that render after data arrives join late.
     const t = setTimeout(observeAll, 1500);
     return () => {
       clearTimeout(t);
       io.disconnect();
     };
   }, [enabled]);
-  return active;
+  // Off the home page no section is under the nav; don't keep the last one lit.
+  return enabled ? active : "";
 };
 
 const SiteNav = () => {
@@ -94,17 +95,11 @@ const SiteNav = () => {
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          {NAV.map((n) => (
-            <Fragment key={n.hash}>
-              {sectionLink(n.hash, n.label, { className: active === n.hash ? "is-active" : undefined })}
-              {/* Projects live on their own page, after What I do. */}
-              {n.hash === "capabilities" && (
-                <Link to="/projects" className={onProjects ? "is-active" : undefined}>
-                  Projects
-                </Link>
-              )}
-            </Fragment>
-          ))}
+          {NAV.map((n) => sectionLink(n.hash, n.label, { className: active === n.hash ? "is-active" : undefined }))}
+          {/* The two pages of their own come last: Projects, then Resume. */}
+          <Link to="/projects" className={onProjects ? "is-active" : undefined}>
+            Projects
+          </Link>
           <Link to="/resume" className={pathname === "/resume" ? "is-active" : undefined}>
             Resume
           </Link>
@@ -140,16 +135,10 @@ const SiteNav = () => {
 
       <div id="nav-sheet" className="nav-sheet" hidden={!sheet}>
         <div className="container">
-          {NAV.map((n) => (
-            <Fragment key={n.hash}>
-              {sectionLink(n.hash, n.label, { onClick: () => setSheet(false) })}
-              {n.hash === "capabilities" && (
-                <Link to="/projects" onClick={() => setSheet(false)}>
-                  Projects
-                </Link>
-              )}
-            </Fragment>
-          ))}
+          {NAV.map((n) => sectionLink(n.hash, n.label, { onClick: () => setSheet(false) }))}
+          <Link to="/projects" onClick={() => setSheet(false)}>
+            Projects
+          </Link>
           <Link to="/resume" onClick={() => setSheet(false)}>
             Resume
           </Link>

@@ -9,7 +9,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .cap {
@@ -17,15 +17,19 @@
   grid-column: span 2;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
   min-width: 0;
-  padding: clamp(22px, 2.4vw, 32px);
+  padding: clamp(18px, 1.8vw, 22px) clamp(18px, 1.8vw, 22px)
+    clamp(22px, 2.4vw, 30px);
   border: 1px solid rgb(var(--line));
   border-radius: var(--radius-lg);
   background: rgb(var(--card));
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: translate 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+  transition:
+    translate 0.35s var(--ease),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease);
 }
 
 /* Soft tone glow in the corner, brighter on hover. */
@@ -36,16 +40,24 @@
   width: 70%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--tone) / 0.14), transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--tone) / 0.14),
+    transparent
+  );
   opacity: 0.6;
   transition: opacity 0.35s ease;
   pointer-events: none;
 }
 
 .cap:hover {
-  translate: 0 -3px;
-  border-color: rgb(var(--tone) / 0.45);
+  translate: 0 -4px;
+  border-color: rgb(var(--tone) / 0.5);
   box-shadow: var(--shadow-lg);
+}
+
+.cap:focus-within {
+  border-color: rgb(var(--tone) / 0.5);
 }
 
 .cap:hover::before {
@@ -61,39 +73,74 @@
   align-items: flex-end;
 }
 
+.cap--split {
+  align-items: stretch;
+  gap: 28px;
+}
+
 .cap--split .cap-visual {
   flex: 1 1 48%;
 }
 
 .cap--split .cap-copy {
   flex: 1 1 52%;
+  align-self: center;
+  padding-left: clamp(4px, 0.8vw, 10px);
 }
 
-.cap-n {
-  font-size: 12px;
-  color: rgb(var(--ink-3));
-}
-
-.cap--split .cap-n {
-  position: absolute;
-  top: clamp(22px, 2.4vw, 32px);
-  left: clamp(22px, 2.4vw, 32px);
-}
-
+/* Every card leads with the same stage: a tinted panel in the card's tone
+   with a faint dot grid, so the visuals line up row to row. */
 .cap-visual {
+  position: relative;
+  flex: 1 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 140px;
+  min-height: 196px;
+  padding: 22px;
+  border: 1px solid rgb(var(--tone) / 0.16);
+  border-radius: calc(var(--radius-lg) - 8px);
+  background:
+    radial-gradient(rgb(var(--tone) / 0.16) 1px, transparent 1.4px) 0 0 / 16px
+      16px,
+    linear-gradient(
+      160deg,
+      rgb(var(--tone) / 0.09),
+      rgb(var(--tone) / 0.02) 70%
+    );
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.cap:hover .cap-visual {
+  border-color: rgb(var(--tone) / 0.32);
 }
 
 .cap-copy {
   margin-top: auto;
+  padding: 0 clamp(4px, 0.6vw, 10px);
+}
+
+/* A short tone rule above each title ties the copy to its panel. */
+.cap-title::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgb(var(--tone));
+  transition: width 0.35s var(--ease);
+}
+
+.cap:hover .cap-title::before {
+  width: 48px;
 }
 
 .cap-title {
   margin: 0;
-  font-size: 21px;
+  font-size: clamp(20px, 1.7vw, 22px);
   font-weight: 620;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -103,7 +150,8 @@
   margin: 10px 0 0;
   color: rgb(var(--ink-2));
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.65;
+  max-width: 62ch;
 }
 
 .cap-chips {
@@ -129,8 +177,8 @@
 }
 
 .cap-node rect {
-  fill: rgb(var(--surface));
-  stroke: rgb(var(--line));
+  fill: rgb(var(--card));
+  stroke: rgb(var(--tone) / 0.3);
 }
 
 .cap-node text {
@@ -141,8 +189,8 @@
 }
 
 .cap-hub rect {
-  fill: rgb(var(--tone) / 0.1);
-  stroke: rgb(var(--tone) / 0.55);
+  fill: rgb(var(--tone) / 0.16);
+  stroke: rgb(var(--tone) / 0.8);
 }
 
 .cap-hub text {
@@ -168,7 +216,7 @@
 
 .cap-steps li {
   position: relative;
-  padding: 7px 12px 7px 26px;
+  padding: 6px 12px 6px 26px;
   border-radius: 10px;
   color: rgb(var(--ink-2));
   animation: cap-step 5s var(--ease) infinite;
@@ -217,8 +265,9 @@
   margin: 0;
   padding: 16px 18px;
   border: 1px solid rgb(var(--line));
-  border-radius: var(--radius);
-  background: rgb(var(--surface));
+  border-radius: 12px;
+  background: rgb(var(--card) / 0.85);
+  box-shadow: 0 10px 30px -18px rgb(var(--tone) / 0.5);
   color: rgb(var(--ink-2));
   font-size: 12.5px;
   line-height: 1.75;
@@ -251,57 +300,51 @@
 
 /* ── Visual: governed flow ── */
 
+/* Top to bottom: each stop is a pill joined to the next by a short tone
+   line; the last stop, the human at the end of the line, is filled. */
 .cap-flow {
   list-style: none;
   margin: 0;
   padding: 0;
   width: 100%;
+  max-width: 260px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 18px;
+  gap: 10px;
   font-size: 12.5px;
 }
 
-/* Left to right, then down. Each stop is a pill with an arrow to the next;
-   the last stop spans both columns: the human at the end of the line. */
 .cap-flow li {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 26px;
   border: 1px solid rgb(var(--line));
   border-radius: 999px;
-  background: rgb(var(--surface));
+  background: rgb(var(--card));
   color: rgb(var(--ink-2));
   white-space: nowrap;
 }
 
-.cap-flow li:nth-child(odd):not(:last-child)::after {
-  content: "→";
+.cap-flow li:not(:last-child)::after {
+  content: "";
   position: absolute;
-  right: -15px;
-  color: rgb(var(--tone));
-}
-
-.cap-flow li:nth-child(even)::after {
-  content: "↙";
-  position: absolute;
-  bottom: -21px;
-  left: -12px;
-  color: rgb(var(--tone));
-}
-
-.cap-flow li:last-child {
-  grid-column: 1 / -1;
-  border-color: rgb(var(--tone) / 0.55);
-  background: rgb(var(--tone) / 0.1);
-  color: rgb(var(--ink));
-  font-weight: 600;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 10px;
+  background: rgb(var(--tone) / 0.7);
 }
 
 .cap-flow li:first-child {
   color: rgb(var(--ink));
+  font-weight: 600;
+}
+
+.cap-flow li:last-child {
+  border-color: rgb(var(--tone));
+  background: rgb(var(--tone));
+  color: rgb(var(--card));
   font-weight: 600;
 }
 
@@ -315,18 +358,19 @@
 
 .cap-span {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 96px 1fr;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 12px;
-  color: rgb(var(--ink-3));
+  color: rgb(var(--ink-2));
 }
 
 .cap-span-track {
   display: block;
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
-  background: rgb(var(--line) / 0.6);
+  background: rgb(var(--card));
+  box-shadow: inset 0 0 0 1px rgb(var(--line));
   overflow: hidden;
 }
 
@@ -334,7 +378,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: rgb(var(--tone) / 0.75);
+  background: rgb(var(--tone));
   transform-origin: left;
   animation: cap-bar 4s var(--ease) infinite;
   animation-delay: calc(var(--d, 0) * 0.35s);
@@ -352,6 +396,46 @@
     transform: scaleX(1);
     opacity: 0.4;
   }
+}
+
+/* ── Visual: product layers ── */
+
+.cap-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.cap-layers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: rgb(var(--card));
+  color: rgb(var(--ink-3));
+}
+
+.cap-layers b {
+  font-weight: 500;
+  color: rgb(var(--ink));
+}
+
+/* Each layer sits a little further in: front end on top, data underneath. */
+.cap-layers li:nth-child(2) {
+  margin: 0 10px;
+}
+
+.cap-layers li:nth-child(3) {
+  margin: 0 20px;
+  border-color: rgb(var(--tone) / 0.5);
+  background: rgb(var(--tone) / 0.1);
 }
 
 /* ── Responsive ── */
@@ -385,8 +469,12 @@
     align-items: stretch;
   }
 
-  .cap--split .cap-n {
-    position: static;
+  .cap--split .cap-copy {
+    padding-left: clamp(4px, 0.6vw, 10px);
+  }
+
+  .cap-visual {
+    min-height: 0;
   }
 
   /* The graph scales down with the card; keep its labels readable. */
@@ -402,7 +490,8 @@
     animation: none;
   }
 
-  .cap {
+  .cap,
+  .cap-title::before {
     transition: none;
   }
 }
