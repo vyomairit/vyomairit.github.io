@@ -2,90 +2,88 @@
 <title id="t">vyomairit.github.io system diagram</title>
 <desc id="d">GitHub Actions builds and deploys to GitHub Pages, which serves the React app. The public pages read from a REST API and the GitHub API, fall back to bundled content, and open the Peekaboo ghost, which answers from site data or a chat endpoint and keeps chat memory in sessionStorage. A JWT-gated CMS writes to the same API.</desc>
 <defs>
-<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
-<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker>
-<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f87a1"/></marker>
-<radialGradient id="glow" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.16"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#06b6d4"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b8598"/></marker>
 </defs>
-<style>.hd{fill:#f4f1fa}@media (prefers-color-scheme: light){.hd{fill:#15101d}}</style>
-<text x="32" y="46" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" class="hd">vyomairit.github.io <tspan fill="#a78bfa" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" dx="8">// system</tspan></text>
-<line x1="820" y1="40" x2="854" y2="40" stroke="#a78bfa" stroke-width="2" marker-end="url(#aa)"/><text x="864" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">in-app</text>
-<line x1="930" y1="40" x2="964" y2="40" stroke="#00e5ff" stroke-width="2" marker-end="url(#ac)"/><text x="974" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">network</text>
-<line x1="1050" y1="40" x2="1084" y2="40" stroke="#8f87a1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#am)"/><text x="1094" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">fallback · serves</text>
-<rect x="32" y="80" width="1216" height="120" rx="14" fill="#0b0810" stroke="#241c30"/>
-<text x="52" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#a78bfa">DEPLOY<tspan fill="#8f87a1" letter-spacing="0.4"></tspan></text>
-<rect x="32" y="250" width="1216" height="280" rx="14" fill="#0b0810" stroke="#241c30"/>
-<text x="52" y="276" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#a78bfa">BROWSER<tspan fill="#8f87a1" letter-spacing="0.4">  ·  React 19 · Vite 8 · TypeScript</tspan></text>
-<rect x="32" y="580" width="1216" height="210" rx="14" fill="#0b0810" stroke="#241c30"/>
-<text x="52" y="606" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#a78bfa">OUTSIDE THIS REPO<tspan fill="#8f87a1" letter-spacing="0.4"></tspan></text>
-<rect x="344" y="115" width="320" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<text x="504.0" y="142" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">GitHub Actions</text>
-<text x="504.0" y="161" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">npm ci · lint · typecheck · build</text>
-<rect x="764" y="115" width="240" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<text x="884.0" y="142" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">GitHub Pages</text>
-<text x="884.0" y="161" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">static hosting</text>
-<path d="M664 145 L762 145" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
-<text x="713" y="136" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">push to main</text>
-<path d="M64 294 a100.0 7 0 0 1 200 0 v54 a100.0 7 0 0 1 -200 0 z" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<path d="M64 294 a100.0 7 0 0 0 200 0" fill="none" stroke="#2a2236" stroke-width="1.4"/>
-<text x="164.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Bundled fallback</text>
-<text x="164.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">static content</text>
-<rect x="344" y="290" width="320" height="60" rx="10" fill="#15101d" stroke="#a78bfa" stroke-width="1.4"/>
-<text x="504.0" y="317" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Public pages</text>
-<text x="504.0" y="336" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">Home · /projects · /resume</text>
-<path d="M744 294 a110.0 7 0 0 1 220 0 v54 a110.0 7 0 0 1 -220 0 z" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<path d="M744 294 a110.0 7 0 0 0 220 0" fill="none" stroke="#2a2236" stroke-width="1.4"/>
-<text x="854.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Site answers</text>
-<text x="854.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">from site data</text>
-<path d="M1044 294 a86.0 7 0 0 1 172 0 v54 a86.0 7 0 0 1 -172 0 z" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<path d="M1044 294 a86.0 7 0 0 0 172 0" fill="none" stroke="#2a2236" stroke-width="1.4"/>
-<text x="1130.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Chat memory</text>
-<text x="1130.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">sessionStorage</text>
-<rect x="64" y="430" width="200" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4" stroke-dasharray="5 4"/>
-<text x="164.0" y="457" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Private CMS</text>
-<text x="164.0" y="476" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">JWT-gated · unlinked</text>
-<rect x="744" y="430" width="220" height="60" rx="10" fill="#15101d" stroke="#a78bfa" stroke-width="1.4"/>
-<text x="854.0" y="457" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Peekaboo ghost</text>
-<text x="854.0" y="476" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">AI menu · hero console</text>
-<path d="M264 320 L342 320" fill="none" stroke="#8f87a1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)" stroke-linejoin="round"/>
-<text x="304" y="311" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">API down</text>
-<path d="M664 320 L704 320 L704 460 L742 460" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
-<text x="712" y="406" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">opens</text>
-<path d="M854 430 L854 354" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
-<text x="862" y="397" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">4 suggested Qs</text>
-<path d="M964 460 L1130 460 L1130 357" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-start="url(#aa)" marker-end="url(#aa)" stroke-linejoin="round"/>
-<text x="1047" y="452" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">recent turns</text>
-<path d="M884 175 L884 248" fill="none" stroke="#8f87a1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)" stroke-linejoin="round"/>
-<text x="892" y="218" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">serves</text>
-<rect x="64" y="620" width="170" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<text x="149.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Medium</text>
-<text x="149.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">blog posts</text>
-<rect x="294" y="620" width="230" height="60" rx="10" fill="#15101d" stroke="#00e5ff" stroke-width="1.4"/>
-<text x="409.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">REST API</text>
-<text x="409.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">FastAPI · JWT auth</text>
-<rect x="564" y="620" width="160" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<text x="644.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">GitHub API</text>
-<text x="644.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">README · repo stats</text>
-<rect x="764" y="620" width="240" height="60" rx="10" fill="#15101d" stroke="#00e5ff" stroke-width="1.4"/>
-<text x="884.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Chat endpoint</text>
-<text x="884.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">retrieval + LLM</text>
-<path d="M254 714 a75.0 7 0 0 1 150 0 v50 a75.0 7 0 0 1 -150 0 z" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<path d="M254 714 a75.0 7 0 0 0 150 0" fill="none" stroke="#2a2236" stroke-width="1.4"/>
-<text x="329.0" y="741" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Content store</text>
-<text x="329.0" y="760" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1"></text>
-<rect x="434" y="710" width="140" height="60" rx="10" fill="#15101d" stroke="#2a2236" stroke-width="1.4"/>
-<text x="504.0" y="737" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f1fa">Resend</text>
-<text x="504.0" y="756" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">contact email</text>
-<path d="M234 650 L292 650" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
-<text x="263" y="642" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">posts</text>
-<path d="M340 680 L340 706" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
-<path d="M480 680 L480 708" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
-<path d="M409 350 L409 618" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
-<text x="417" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">axios · typed DTOs</text>
-<path d="M624 350 L624 618" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
-<text x="632" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">fetch, cached</text>
-<path d="M164 490 L164 570 L330 570 L330 618" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
-<text x="172" y="562" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">CRUD · Bearer</text>
-<path d="M854 490 L854 618" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
-<text x="862" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f87a1">question + last 6 turns</text>
+<text x="32" y="46" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#8b5cf6">vyomairit.github.io <tspan fill="#8b8598" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" dx="8">// system</tspan></text>
+<line x1="820" y1="40" x2="854" y2="40" stroke="#8b5cf6" stroke-width="2" marker-end="url(#aa)"/><text x="864" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">in-app</text>
+<line x1="930" y1="40" x2="964" y2="40" stroke="#06b6d4" stroke-width="2" marker-end="url(#ac)"/><text x="974" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">network</text>
+<line x1="1050" y1="40" x2="1084" y2="40" stroke="#8b8598" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#am)"/><text x="1094" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">fallback · serves</text>
+<rect x="32" y="80" width="1216" height="120" rx="14" fill="none" stroke="#8f87a1" stroke-opacity="0.45"/>
+<text x="52" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#8b5cf6">DEPLOY<tspan fill="#8b8598" letter-spacing="0.4"></tspan></text>
+<rect x="32" y="250" width="1216" height="280" rx="14" fill="none" stroke="#8f87a1" stroke-opacity="0.45"/>
+<text x="52" y="276" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#8b5cf6">BROWSER<tspan fill="#8b8598" letter-spacing="0.4">  ·  React 19 · Vite 8 · TypeScript</tspan></text>
+<rect x="32" y="580" width="1216" height="210" rx="14" fill="none" stroke="#8f87a1" stroke-opacity="0.45"/>
+<text x="52" y="606" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.6" fill="#8b5cf6">OUTSIDE THIS REPO<tspan fill="#8b8598" letter-spacing="0.4"></tspan></text>
+<rect x="344" y="115" width="320" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="504.0" y="142" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">GitHub Actions</text>
+<text x="504.0" y="161" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">npm ci · lint · typecheck · build</text>
+<rect x="764" y="115" width="240" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="884.0" y="142" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">GitHub Pages</text>
+<text x="884.0" y="161" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">static hosting</text>
+<path d="M664 145 L762 145" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
+<text x="713" y="136" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">push to main</text>
+<path d="M64 294 a100.0 7 0 0 1 200 0 v54 a100.0 7 0 0 1 -200 0 z" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<path d="M64 294 a100.0 7 0 0 0 200 0" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="164.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Bundled fallback</text>
+<text x="164.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">static content</text>
+<rect x="344" y="290" width="320" height="60" rx="10" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="504.0" y="317" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Public pages</text>
+<text x="504.0" y="336" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">Home · /projects · /resume</text>
+<path d="M744 294 a110.0 7 0 0 1 220 0 v54 a110.0 7 0 0 1 -220 0 z" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<path d="M744 294 a110.0 7 0 0 0 220 0" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="854.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Site answers</text>
+<text x="854.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">from site data</text>
+<path d="M1044 294 a86.0 7 0 0 1 172 0 v54 a86.0 7 0 0 1 -172 0 z" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<path d="M1044 294 a86.0 7 0 0 0 172 0" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="1130.0" y="321" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Chat memory</text>
+<text x="1130.0" y="340" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">sessionStorage</text>
+<rect x="64" y="430" width="200" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="164.0" y="457" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Private CMS</text>
+<text x="164.0" y="476" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">JWT-gated · unlinked</text>
+<rect x="744" y="430" width="220" height="60" rx="10" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="854.0" y="457" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Peekaboo ghost</text>
+<text x="854.0" y="476" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">AI menu · hero console</text>
+<path d="M264 320 L342 320" fill="none" stroke="#8b8598" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)" stroke-linejoin="round"/>
+<text x="304" y="311" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">API down</text>
+<path d="M664 320 L704 320 L704 460 L742 460" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
+<text x="712" y="406" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">opens</text>
+<path d="M854 430 L854 354" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
+<text x="862" y="397" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">4 suggested Qs</text>
+<path d="M964 460 L1130 460 L1130 357" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-start="url(#aa)" marker-end="url(#aa)" stroke-linejoin="round"/>
+<text x="1047" y="452" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">recent turns</text>
+<path d="M884 175 L884 248" fill="none" stroke="#8b8598" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)" stroke-linejoin="round"/>
+<text x="892" y="218" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">serves</text>
+<rect x="64" y="620" width="170" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="149.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Medium</text>
+<text x="149.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">blog posts</text>
+<rect x="294" y="620" width="230" height="60" rx="10" fill="none" stroke="#06b6d4" stroke-width="1.4"/>
+<text x="409.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">REST API</text>
+<text x="409.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">FastAPI · JWT auth</text>
+<rect x="564" y="620" width="160" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="644.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">GitHub API</text>
+<text x="644.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">README · repo stats</text>
+<rect x="764" y="620" width="240" height="60" rx="10" fill="none" stroke="#06b6d4" stroke-width="1.4"/>
+<text x="884.0" y="647" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Chat endpoint</text>
+<text x="884.0" y="666" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">retrieval + LLM</text>
+<path d="M254 714 a75.0 7 0 0 1 150 0 v50 a75.0 7 0 0 1 -150 0 z" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<path d="M254 714 a75.0 7 0 0 0 150 0" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="329.0" y="741" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Content store</text>
+<text x="329.0" y="760" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598"></text>
+<rect x="434" y="710" width="140" height="60" rx="10" fill="none" stroke="#8f87a1" stroke-width="1.4"/>
+<text x="504.0" y="737" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8b5cf6">Resend</text>
+<text x="504.0" y="756" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b8598">contact email</text>
+<path d="M234 650 L292 650" fill="none" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
+<text x="263" y="642" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">posts</text>
+<path d="M340 680 L340 706" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
+<path d="M480 680 L480 708" fill="none" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
+<path d="M409 350 L409 618" fill="none" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
+<text x="417" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">axios · typed DTOs</text>
+<path d="M624 350 L624 618" fill="none" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
+<text x="632" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">fetch, cached</text>
+<path d="M164 490 L164 570 L330 570 L330 618" fill="none" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
+<text x="172" y="562" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">CRUD · Bearer</text>
+<path d="M854 490 L854 618" fill="none" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#ac)" stroke-linejoin="round"/>
+<text x="862" y="564" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b8598">question + last 6 turns</text>
 </svg>
