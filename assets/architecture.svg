@@ -7,8 +7,8 @@
 <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f87a1"/></marker>
 <radialGradient id="glow" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.16"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1280" height="820" rx="18" fill="#050505"/><rect width="1280" height="820" rx="18" fill="url(#glow)"/>
-<text x="32" y="46" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f4f1fa">vyomairit.github.io <tspan fill="#a78bfa" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" dx="8">// system</tspan></text>
+<style>.hd{fill:#f4f1fa}@media (prefers-color-scheme: light){.hd{fill:#15101d}}</style>
+<text x="32" y="46" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" class="hd">vyomairit.github.io <tspan fill="#a78bfa" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" dx="8">// system</tspan></text>
 <line x1="820" y1="40" x2="854" y2="40" stroke="#a78bfa" stroke-width="2" marker-end="url(#aa)"/><text x="864" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">in-app</text>
 <line x1="930" y1="40" x2="964" y2="40" stroke="#00e5ff" stroke-width="2" marker-end="url(#ac)"/><text x="974" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">network</text>
 <line x1="1050" y1="40" x2="1084" y2="40" stroke="#8f87a1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#am)"/><text x="1094" y="44" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8f87a1">fallback · serves</text>
