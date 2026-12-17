@@ -118,17 +118,17 @@
 <path d="M739 890 L739 908" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
 <path d="M881 890 L881 908" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#aa)" stroke-linejoin="round"/>
 <rect x="384" y="910" width="100" height="60" rx="10" fill="none" stroke="#000000" stroke-width="1.4"/>
-<text x="434.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">/api/auth</text>
+<text x="434.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">Auth</text>
 <text x="434.0" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">login · JWT</text>
 <rect x="499" y="910" width="160" height="60" rx="10" fill="none" stroke="#000000" stroke-width="1.4"/>
-<text x="579.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">/api/*</text>
-<text x="579.0" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">CRUD · soft delete</text>
+<text x="579.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">Data API</text>
+<text x="579.0" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">portfolio content</text>
 <rect x="674" y="910" width="130" height="60" rx="10" fill="none" stroke="#000000" stroke-width="1.4"/>
-<text x="739.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">/blog</text>
-<text x="739.0" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">+ /blog/refresh</text>
+<text x="739.0" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">Blog</text>
+<text x="739.0" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">cached feed</text>
 <rect x="819" y="910" width="125" height="60" rx="10" fill="none" stroke="#000000" stroke-width="1.4"/>
-<text x="881.5" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">/api/contact</text>
-<text x="881.5" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">contact form</text>
+<text x="881.5" y="935" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">Contact</text>
+<text x="881.5" y="954" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#000000">message form</text>
 <path d="M384 1024 a75.0 7 0 0 1 150 0 v56 a75.0 7 0 0 1 -150 0 z" fill="none" stroke="#000000" stroke-width="1.4"/>
 <path d="M384 1024 a75.0 7 0 0 0 150 0" fill="none" stroke="#000000" stroke-width="1.4"/>
 <text x="459.0" y="1049" text-anchor="middle" font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#000000">RDBMS</text>
