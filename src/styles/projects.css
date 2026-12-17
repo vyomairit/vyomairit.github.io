@@ -1273,6 +1273,9 @@
   flex: 1;
   min-height: 0;
   display: grid;
+  /* A definite track, so the image's percentage max-width/max-height resolve
+     against the stage and a tall screenshot fits instead of overflowing. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
   touch-action: none;
