@@ -18,8 +18,9 @@ export default defineConfig({
           groups: [
             { name: "react", test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 2 },
             // DOMPurify is only used by the lazy /projects page (README rendering),
-            // so it stays in that chunk instead of loading on every page.
-            { name: "vendor", test: /node_modules[\\/](?!dompurify[\\/])/, priority: 1 },
+            // so it stays in that chunk instead of loading on every page. The
+            // Lottie player is loaded on demand by LottieIcon, so it stays out too.
+            { name: "vendor", test: /node_modules[\\/](?!dompurify[\\/]|lottie-web[\\/])/, priority: 1 },
           ],
         },
       },

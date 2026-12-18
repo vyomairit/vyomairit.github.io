@@ -1014,7 +1014,8 @@ kbd {
   color: rgb(var(--ink));
 }
 
-.icon-btn svg {
+.icon-btn svg,
+.icon-btn .lottie-icon {
   width: 18px;
   height: 18px;
 }
@@ -1174,7 +1175,8 @@ kbd {
   font-size: 13px;
 }
 
-.ai-item-icon svg {
+.ai-item-icon svg,
+.ai-item-icon .lottie-icon {
   width: 15px;
   height: 15px;
 }

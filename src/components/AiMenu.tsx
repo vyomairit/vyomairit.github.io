@@ -10,7 +10,8 @@ import { useScrollLock } from "../hooks/useScrollLock";
 import ChatThread from "./ChatThread";
 import GhostMark from "./GhostMark";
 import { SUGGESTIONS } from "../content/profile";
-import { ArrowUpRight, Close, Copy, Corner, Download, Hash, Moon, Search, Sparkle, Sun } from "./Icons";
+import { ArrowUpRight, Check, Close, Copy, Corner, Download, Hash, Moon, Search, Sparkle, Sun } from "./Icons";
+import LottieIcon from "./LottieIcon";
 
 type Item = {
   id: string;
@@ -218,7 +219,7 @@ const AiPanel = ({ seed }: { seed: string }) => {
         group: "Actions",
         label: copied ? `Copied ${email.display}` : `Copy email — ${email.display}`,
         keywords: "copy email contact mail hire",
-        icon: <Copy />,
+        icon: <LottieIcon name="copy-check" at={copied ? "end" : "start"} fallback={copied ? <Check /> : <Copy />} />,
         run: () => void copyEmail(),
       });
     }
@@ -228,7 +229,9 @@ const AiPanel = ({ seed }: { seed: string }) => {
       group: "Actions",
       label: theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
       keywords: "theme dark light mode toggle",
-      icon: theme === "dark" ? <Sun /> : <Moon />,
+      icon: (
+        <LottieIcon name="theme" at={theme === "dark" ? "start" : "end"} fallback={theme === "dark" ? <Sun /> : <Moon />} />
+      ),
       run: toggleTheme,
     });
 

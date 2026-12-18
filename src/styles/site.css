@@ -1666,8 +1666,16 @@ a.cred:hover strong {
 }
 
 .contact-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-height: 1.4em;
   font-size: 14px;
+}
+
+.contact-status .lottie-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .contact-status.is-sent {

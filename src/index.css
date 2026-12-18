@@ -281,6 +281,35 @@ ol {
   flex: none;
 }
 
+/* Lottie icons (components/LottieIcon.tsx): a box the size of the static
+   icon it replaces, with every path painted in the current text colour. */
+.lottie-icon {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.lottie-icon > *,
+.lottie-icon > * > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lottie-icon > [hidden] {
+  display: none;
+}
+
+.lottie-icon path {
+  stroke: currentColor;
+}
+
+.btn .lottie-icon {
+  width: 16px;
+  height: 16px;
+}
+
 .btn-primary {
   background: rgb(var(--btn));
   color: rgb(var(--btn-ink));
