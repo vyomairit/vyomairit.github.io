@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useThemeStore } from "../stores/useThemeStore";
 import { useAssistantStore } from "../stores/useAssistantStore";
 import { Close, Menu, Moon, Search, Sun } from "./Icons";
+import LottieIcon from "./LottieIcon";
 import GhostMark from "./GhostMark";
 
 const NAV = [
@@ -118,7 +119,11 @@ const SiteNav = () => {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
-            {theme === "dark" ? <Sun /> : <Moon />}
+            <LottieIcon
+              name="theme"
+              at={theme === "dark" ? "start" : "end"}
+              fallback={theme === "dark" ? <Sun /> : <Moon />}
+            />
           </button>
           <button
             type="button"

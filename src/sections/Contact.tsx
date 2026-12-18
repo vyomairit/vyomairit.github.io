@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { isApiError, sendContact } from "../api/api";
 import { ArrowRight, Check, Copy } from "../components/Icons";
+import LottieIcon from "../components/LottieIcon";
+import { preloadLottie } from "../lib/lottie";
 import { profile } from "../content/profile";
 import { useSiteData } from "../hooks/useSiteData";
 
@@ -76,7 +78,7 @@ const Contact = ({ variant = "section" }: ContactProps) => {
                   {email.display}
                 </a>
                 <button type="button" className="btn btn-primary btn-sm" onClick={copy} aria-live="polite">
-                  {copied ? <Check /> : <Copy />}
+                  <LottieIcon name="copy-check" at={copied ? "end" : "start"} fallback={copied ? <Check /> : <Copy />} />
                   {copied ? "Copied" : "Copy email"}
                 </button>
               </div>
@@ -121,7 +123,7 @@ const Contact = ({ variant = "section" }: ContactProps) => {
           </div>
 
           {!isCard && (
-            <form className="contact-form" onSubmit={submit}>
+            <form className="contact-form" onSubmit={submit} onFocus={() => preloadLottie("plane", "sent")}>
               <p className="contact-form-title">Or leave a note</p>
               <label>
                 <span>Name</span>
@@ -156,10 +158,16 @@ const Contact = ({ variant = "section" }: ContactProps) => {
                 />
               </label>
               <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : "Send"} <ArrowRight />
+                {status === "sending" ? "Sending…" : "Send"}{" "}
+                {status === "sending" ? <LottieIcon name="plane" loop fallback={<ArrowRight />} /> : <ArrowRight />}
               </button>
               <p className={`contact-status is-${status}`} role="status">
-                {status === "sent" && "Thanks — I'll reply within a day."}
+                {status === "sent" && (
+                  <>
+                    <LottieIcon name="sent" at="end" intro fallback={<Check />} />
+                    Thanks — I'll reply within a day.
+                  </>
+                )}
                 {status === "error" && "That didn't go through. Email or LinkedIn will reach me."}
                 {status === "limited" &&
                   "You've sent a few notes already — try again in an hour, or email me directly."}

@@ -11,6 +11,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "lottie": "node scripts/build-lottie.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "@fortawesome/react-fontawesome": "^3.3.1",
     "axios": "^1.18.1",
     "dompurify": "^3.5.1",
+    "lottie-web": "^5.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.4",
