@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent, MouseEvent } from "react";
-import { Link, NavLink, useLocation, useParams, useSearchParams } from "react-router-dom";
+import type { KeyboardEvent } from "react";
+import { Link, NavLink, useLocation, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { ArrowRight, ArrowUpRight, Close, Search } from "../components/Icons";
@@ -9,8 +9,10 @@ import StackDiagram from "../components/StackDiagram";
 import { tone } from "../lib/style";
 import { FEATURED_COUNT, useSiteData } from "../hooks/useSiteData";
 import type { SiteProject } from "../hooks/useSiteData";
-import { getReadme, getRepoMeta, parseRepo } from "../lib/github";
-import type { ReadmeResult, RepoMeta, RepoRef } from "../lib/github";
+import { getRepoMeta, parseRepo } from "../lib/github";
+import type { RepoMeta, RepoRef } from "../lib/github";
+import GhostMark from "../components/GhostMark";
+import { useAssistantStore } from "../stores/useAssistantStore";
 import "../styles/projects.css";
 
 const usable = (url: string | null | undefined): url is string => /^https?:\/\//.test(url ?? "");
@@ -299,7 +301,7 @@ const ProjectIndex = ({ projects, loading }: { projects: SiteProject[]; loading:
             </h1>
             <p className="pjx-lead">
               Agents, retrieval and the apps around them, in the order I'd walk you through them. Each one opens with
-              its write-up and the README from GitHub.
+              its write-up, and the ghost can tell you more.
             </p>
           </div>
 
@@ -361,130 +363,21 @@ const ProjectIndex = ({ projects, loading }: { projects: SiteProject[]; loading:
   );
 };
 
-// ─── README tab ───────────────────────────────────────────────────────────────
-
-const Readme = ({ repo }: { repo: RepoRef }) => {
-  const id = `${repo.owner}/${repo.repo}`;
-  const [state, setState] = useState<{ id: string; result: ReadmeResult | null }>({ id: "", result: null });
-  const bodyRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    getReadme(repo).then((result) => live && setState({ id, result }));
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
-
-  const result = state.id === id ? state.result : null;
-  const github = `https://github.com/${id}`;
-
-  // A copy button on every code block.
-  useEffect(() => {
-    const body = bodyRef.current;
-    if (!body || result?.status !== "ready") return;
-    body.querySelectorAll("pre").forEach((pre) => {
-      if (pre.parentElement?.classList.contains("md-code")) return;
-      const wrap = document.createElement("div");
-      wrap.className = "md-code";
-      pre.replaceWith(wrap);
-      wrap.append(pre);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "md-copy mono";
-      btn.textContent = "Copy";
-      btn.addEventListener("click", () => {
-        navigator.clipboard?.writeText(pre.innerText).then(() => {
-          btn.textContent = "Copied";
-          setTimeout(() => (btn.textContent = "Copy"), 1500);
-        });
-      });
-      wrap.append(btn);
-    });
-  }, [result]);
-
-  // GitHub prefixes heading ids with "user-content-"; in-page links don't.
-  const onClick = (e: MouseEvent<HTMLDivElement>) => {
-    const a = (e.target as HTMLElement).closest("a");
-    const href = a?.getAttribute("href") ?? "";
-    if (!href.startsWith("#") || href.length < 2) return;
-    e.preventDefault();
-    const name = decodeURIComponent(href.slice(1));
-    const target = document.getElementById(`user-content-${name}`) ?? document.getElementById(name);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  if (!result) {
-    return (
-      <div className="md-wrap" aria-busy="true">
-        <div className="md-bar mono">Loading README from GitHub…</div>
-        <div className="md md-loading">
-          <div className="skeleton" style={{ height: 34, width: "45%" }} />
-          <div className="skeleton" style={{ height: 14, width: "92%" }} />
-          <div className="skeleton" style={{ height: 14, width: "80%" }} />
-          <div className="skeleton" style={{ height: 120 }} />
-        </div>
-      </div>
-    );
-  }
-
-  if (result.status !== "ready") {
-    return (
-      <div className="md-state">
-        <p>
-          {result.status === "missing" ? "This repository doesn't have a README yet." : result.message}
-        </p>
-        <a href={github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
-          <FontAwesomeIcon icon={faGithub} /> Open the repository <ArrowUpRight />
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <div className="md-wrap">
-      <div className="md-bar mono">
-        <span>
-          <FontAwesomeIcon icon={faGithub} /> <b>{result.path}</b>
-          <span className="md-bar-repo"> · {id}</span>
-        </span>
-        <a href={`${github}/blob/HEAD/${result.path}`} target="_blank" rel="noopener noreferrer" className="link-u">
-          Open on GitHub <ArrowUpRight />
-        </a>
-      </div>
-      {/* Sanitised with DOMPurify in lib/github.ts before it gets here. */}
-      <div ref={bodyRef} className="md" onClick={onClick} dangerouslySetInnerHTML={{ __html: result.html }} />
-    </div>
-  );
-};
-
 // ─── Detail ───────────────────────────────────────────────────────────────────
 
 type DetailProps = { project: SiteProject; n: number; prev?: SiteProject | undefined; next?: SiteProject | undefined };
 
 const ProjectDetail = ({ project, n, prev, next }: DetailProps) => {
   useDocumentTitle(`${project.name} · Projects · Deepak Singh Rajput`);
-  const [params, setParams] = useSearchParams();
   const location = useLocation();
+  const openMenu = useAssistantStore((st) => st.openMenu);
   const repo = parseRepo(project.github_url);
   const meta = useRepoMeta(repo);
-  const tab = repo && params.get("tab") === "readme" ? "readme" : "overview";
   const code = usable(project.github_url) ? project.github_url : null;
   const demo = usable(project.demo_url) ? project.demo_url : null;
   const start = (location.state as { shot?: number } | null)?.shot ?? 0;
   const text = paragraphs(project.description ?? "");
-
-  const setTab = (t: "overview" | "readme") =>
-    setParams(t === "readme" ? { tab: "readme" } : {}, { replace: true, preventScrollReset: true });
-
-  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (!repo || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
-    const t = tab === "overview" ? "readme" : "overview";
-    setTab(t);
-    document.getElementById(`pjd-tab-${t}`)?.focus();
-    e.preventDefault();
-  };
+  const readme = repo ? `https://github.com/${repo.owner}/${repo.repo}#readme` : null;
 
   return (
     <article className="pjd">
@@ -539,111 +432,88 @@ const ProjectDetail = ({ project, n, prev, next }: DetailProps) => {
         </div>
       )}
 
-      <div className="pjd-tabs" role="tablist" aria-label="Project details" onKeyDown={onTabKey}>
+      <div className="pjd-tabs">
+        <h2 className="pjd-tab">Overview</h2>
         <button
-          id="pjd-tab-overview"
           type="button"
-          role="tab"
-          className="pjd-tab"
-          aria-selected={tab === "overview"}
-          aria-controls="pjd-panel"
-          tabIndex={tab === "overview" ? 0 : -1}
-          onClick={() => setTab("overview")}
+          className="btn btn-ghost btn-sm pjd-ask"
+          onClick={() => openMenu(`Tell me about the ${project.name} project: what it does, how it's built and why.`)}
         >
-          Overview
+          <GhostMark /> Ask the ghost about {project.name}
         </button>
-        {repo && (
-          <button
-            id="pjd-tab-readme"
-            type="button"
-            role="tab"
-            className="pjd-tab"
-            aria-selected={tab === "readme"}
-            aria-controls="pjd-panel"
-            tabIndex={tab === "readme" ? 0 : -1}
-            onClick={() => setTab("readme")}
-          >
-            <FontAwesomeIcon icon={faGithub} /> README
-            <span className="pjd-tab-tag mono">GitHub</span>
-          </button>
-        )}
       </div>
 
-      <div id="pjd-panel" role="tabpanel" aria-labelledby={`pjd-tab-${tab}`} className="pjd-panel">
-        {tab === "readme" && repo ? (
-          <Readme repo={repo} />
-        ) : (
-          <div className="pjd-overview">
-            <div className="pjd-desc">
-              {text.length ? text.map((p, i) => <p key={i}>{p}</p>) : <p>No write-up yet.</p>}
-            </div>
+      <div className="pjd-panel">
+        <div className="pjd-overview">
+          <div className="pjd-desc">
+            {text.length ? text.map((p, i) => <p key={i}>{p}</p>) : <p>No write-up yet.</p>}
+          </div>
 
-            <aside className="pjd-facts" aria-label="At a glance">
-              <h2 className="pjd-facts-title mono">At a glance</h2>
-              <dl>
-                {repo && (
-                  <>
-                    <dt>Repository</dt>
-                    <dd>
-                      <a href={code ?? "#"} target="_blank" rel="noopener noreferrer" className="link-u">
-                        {repo.repo}
-                      </a>
-                    </dd>
-                  </>
-                )}
-                {meta && (
-                  <>
-                    <dt>Stars</dt>
-                    <dd>★ {compact(meta.stars)}</dd>
-                    {meta.language && (
-                      <>
-                        <dt>Language</dt>
-                        <dd>{meta.language}</dd>
-                      </>
-                    )}
-                    {monthYear(meta.pushedAt) && (
-                      <>
-                        <dt>Last update</dt>
-                        <dd>{monthYear(meta.pushedAt)}</dd>
-                      </>
-                    )}
-                  </>
-                )}
-                {demo && (
-                  <>
-                    <dt>Live</dt>
-                    <dd>
-                      <a href={demo} target="_blank" rel="noopener noreferrer" className="link-u">
-                        {new URL(demo).host.replace(/^www\./, "")}
-                      </a>
-                    </dd>
-                  </>
-                )}
-                <dt>Screenshots</dt>
-                <dd>{project.image_url.length || "None"}</dd>
-              </dl>
-
-              {project.technologies.length > 0 && (
+          <aside className="pjd-facts" aria-label="At a glance">
+            <h2 className="pjd-facts-title mono">At a glance</h2>
+            <dl>
+              {repo && (
                 <>
-                  <h2 className="pjd-facts-title mono">Stack</h2>
-                  <div className="chips">
-                    {project.technologies.map((t) => (
-                      <span key={t} className="chip chip-accent">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <dt>Repository</dt>
+                  <dd>
+                    <a href={code ?? "#"} target="_blank" rel="noopener noreferrer" className="link-u">
+                      {repo.repo}
+                    </a>
+                  </dd>
                 </>
               )}
-
-              {repo && (
-                <button type="button" className="link-u arrow-link pjd-readme-link" onClick={() => setTab("readme")}>
-                  Read the README <ArrowRight />
-                </button>
+              {meta && (
+                <>
+                  <dt>Stars</dt>
+                  <dd>★ {compact(meta.stars)}</dd>
+                  {meta.language && (
+                    <>
+                      <dt>Language</dt>
+                      <dd>{meta.language}</dd>
+                    </>
+                  )}
+                  {monthYear(meta.pushedAt) && (
+                    <>
+                      <dt>Last update</dt>
+                      <dd>{monthYear(meta.pushedAt)}</dd>
+                    </>
+                  )}
+                </>
               )}
-            </aside>
-          </div>
-        )}
+              {demo && (
+                <>
+                  <dt>Live</dt>
+                  <dd>
+                    <a href={demo} target="_blank" rel="noopener noreferrer" className="link-u">
+                      {new URL(demo).host.replace(/^www\./, "")}
+                    </a>
+                  </dd>
+                </>
+              )}
+              <dt>Screenshots</dt>
+              <dd>{project.image_url.length || "None"}</dd>
+            </dl>
+
+            {project.technologies.length > 0 && (
+              <>
+                <h2 className="pjd-facts-title mono">Stack</h2>
+                <div className="chips">
+                  {project.technologies.map((t) => (
+                    <span key={t} className="chip chip-accent">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {readme && (
+              <a href={readme} target="_blank" rel="noopener noreferrer" className="link-u arrow-link pjd-readme-link">
+                Read the README <ArrowUpRight />
+              </a>
+            )}
+          </aside>
+        </div>
       </div>
 
       {(prev || next) && (
@@ -688,8 +558,8 @@ const NotFound = ({ slug }: { slug: string }) => {
 
 /**
  * /projects lists every CMS project; /projects/:slug shows one: screenshots
- * (zoomable), the write-up and, when it links a GitHub repo, its README
- * (?tab=readme). The sidebar lists them all on both.
+ * (zoomable), the write-up, an "Ask the ghost" button and, when it links a
+ * GitHub repo, a link to its README on GitHub. The sidebar lists them all on both.
  */
 const ProjectsPage = () => {
   const { slug } = useParams();

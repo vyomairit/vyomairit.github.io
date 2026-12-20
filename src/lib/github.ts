@@ -1,8 +1,6 @@
-import DOMPurify from "dompurify";
-
 /**
  * Read-only, unauthenticated calls to the GitHub REST API for the project
- * pages: a repo's headline numbers and its README rendered to HTML.
+ * pages: a repo's headline numbers.
  *
  * Unauthenticated requests are limited to 60 an hour per visitor's IP, so
  * every result (failures included) is cached for the life of the tab, and in
@@ -20,11 +18,6 @@ export type RepoMeta = {
   topics: string[];
   pushedAt: string;
 };
-
-export type ReadmeResult =
-  | { status: "ready"; html: string; path: string }
-  | { status: "missing" }
-  | { status: "error"; message: string };
 
 const API = "https://api.github.com";
 
@@ -74,11 +67,6 @@ const cached = <T,>(k: string, load: () => Promise<T>, persist: (v: T) => boolea
   return p;
 };
 
-const failure = (res: Response): string =>
-  res.status === 403 || res.status === 429
-    ? "GitHub's hourly limit for anonymous visitors is used up. Try again later, or read it on GitHub."
-    : `GitHub answered ${res.status}.`;
-
 type RepoDto = {
   full_name: string;
   html_url: string;
@@ -114,65 +102,4 @@ export const getRepoMeta = (ref: RepoRef): Promise<RepoMeta | null> =>
       }
     },
     (v) => v !== null
-  );
-
-const ABSOLUTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
-
-/**
- * Sanitise GitHub's rendered README and make it work away from github.com:
- * relative images load from raw.githubusercontent.com, relative links open the
- * file on GitHub, and every outside link opens in a new tab. In-page anchors
- * ("#install") are left for the component to scroll to.
- */
-const prepare = (html: string, ref: RepoRef): { html: string; path: string } => {
-  const fragment =
-    DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, RETURN_DOM_FRAGMENT: true }) ??
-    document.createDocumentFragment();
-  const root = fragment.querySelector("[data-path]");
-  const path = root?.getAttribute("data-path") ?? "README.md";
-  const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/") + 1) : "";
-  const raw = `https://raw.githubusercontent.com/${ref.owner}/${ref.repo}/HEAD/${dir}`;
-  const blob = `https://github.com/${ref.owner}/${ref.repo}/blob/HEAD/${dir}`;
-
-  fragment.querySelectorAll("img[src]").forEach((img) => {
-    const src = img.getAttribute("src") ?? "";
-    if (!ABSOLUTE.test(src)) img.setAttribute("src", new URL(src, raw).href);
-    img.setAttribute("loading", "lazy");
-  });
-
-  fragment.querySelectorAll("a[href]").forEach((a) => {
-    const href = a.getAttribute("href") ?? "";
-    if (href.startsWith("#")) return;
-    if (!ABSOLUTE.test(href)) a.setAttribute("href", new URL(href, blob).href);
-    a.setAttribute("target", "_blank");
-    a.setAttribute("rel", "noopener noreferrer");
-  });
-
-  // The heading anchors are empty once their SVG icons are stripped.
-  fragment.querySelectorAll("a.anchor").forEach((a) => {
-    if (!a.textContent?.trim()) a.setAttribute("aria-hidden", "true");
-  });
-
-  const box = document.createElement("div");
-  box.append(fragment);
-  return { html: box.innerHTML, path };
-};
-
-/** The repo's README as safe HTML, or why there isn't one. */
-export const getReadme = (ref: RepoRef): Promise<ReadmeResult> =>
-  cached<ReadmeResult>(
-    key(ref, "readme"),
-    async () => {
-      try {
-        const res = await fetch(`${API}/repos/${ref.owner}/${ref.repo}/readme`, {
-          headers: { Accept: "application/vnd.github.html+json" },
-        });
-        if (res.status === 404) return { status: "missing" };
-        if (!res.ok) return { status: "error", message: failure(res) };
-        return { status: "ready", ...prepare(await res.text(), ref) };
-      } catch {
-        return { status: "error", message: "Couldn't reach GitHub." };
-      }
-    },
-    (v) => v.status !== "error"
   );
