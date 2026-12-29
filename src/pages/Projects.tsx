@@ -181,7 +181,7 @@ const Sidebar = ({ projects, loading, active }: SidebarProps) => {
   );
 };
 
-// ─── Index: a spotlight, then the rest in rank order ─────────────────────────
+// ─── Index: every project on one track, in priority order ────────────────────
 
 const TONES = ["teal", "indigo", "amber", "rose"] as const;
 const toneOf = (rank: number) => tone(TONES[(rank - 1) % TONES.length] ?? "teal");
@@ -212,14 +212,16 @@ const topStack = (projects: SiteProject[], count = 6) => {
     .map(([t]) => t);
 };
 
-const Spotlight = ({ project }: { project: SiteProject }) => {
+const rankLabel = (rank: number) => (rank === 1 ? "Start here" : rank <= FEATURED_COUNT ? "Featured" : "Also built");
+
+const ProjectCard = ({ project, rank }: { project: SiteProject; rank: number }) => {
   const href = `/projects/${project.slug}`;
   const code = usable(project.github_url) ? project.github_url : null;
   return (
-    <article className="pjx-spot" style={toneOf(1)}>
+    <article className="pjx-spot" style={toneOf(rank)}>
       <div className="pjx-spot-copy">
         <p className="pjx-rank mono">
-          <span>01</span> Start here
+          <span>{pad(rank)}</span> {rankLabel(rank)}
         </p>
         <h2 className="pjx-spot-name">
           <Link to={href}>{project.name}</Link>
@@ -254,37 +256,12 @@ const Spotlight = ({ project }: { project: SiteProject }) => {
   );
 };
 
-const Row = ({ project, rank }: { project: SiteProject; rank: number }) => (
-  <li style={toneOf(rank)}>
-    <Link to={`/projects/${project.slug}`} className="pjx-row">
-      <span className="pjx-row-n mono">{pad(rank)}</span>
-      <span className="pjx-row-copy">
-        <span className="pjx-row-name">{project.name}</span>
-        <span className="pjx-row-desc">{paragraphs(project.description)[0] ?? project.description}</span>
-        <span className="pjx-stack mono">
-          {project.technologies.slice(0, 5).map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </span>
-      </span>
-      <span className="pjx-row-visual" aria-hidden="true">
-        <Visual project={project} compact />
-      </span>
-    </Link>
-  </li>
-);
-
 const ProjectIndex = ({ projects, loading }: { projects: SiteProject[]; loading: boolean }) => {
   useDocumentTitle("Projects · Deepak Singh Rajput");
   const [filter, setFilter] = useState<string | null>(null);
   const stack = useMemo(() => topStack(projects), [projects]);
   const ranked = projects.map((p, i) => ({ p, rank: i + 1 }));
   const shown = filter ? ranked.filter(({ p }) => p.technologies.includes(filter)) : ranked;
-  const [first, ...rest] = shown;
-  const spotlight = !filter && first ? first : null;
-  const listed = spotlight ? rest : shown;
-  const featured = listed.filter(({ rank }) => rank <= FEATURED_COUNT);
-  const more = listed.filter(({ rank }) => rank > FEATURED_COUNT);
 
   return (
     <div className="pjx">
@@ -320,45 +297,31 @@ const ProjectIndex = ({ projects, loading }: { projects: SiteProject[]; loading:
         </div>
       </header>
 
-      <div className="container pjx-body">
-        {loading && !projects.length ? (
+      {loading && !projects.length ? (
+        <div className="container pjx-body">
           <div className="skeleton pjx-skeleton" aria-busy="true" />
-        ) : (
-          <>
-            {spotlight && <Spotlight project={spotlight.p} />}
-
-            {featured.length > 0 && (
-              <ol className="pjx-rows" aria-label={filter ? `Projects using ${filter}` : "Featured projects"}>
-                {featured.map(({ p, rank }) => (
-                  <Row key={p.id} project={p} rank={rank} />
-                ))}
-              </ol>
-            )}
-
-            {more.length > 0 && (
-              <section className="pjx-more" aria-labelledby="pjx-more-title">
-                <h2 id="pjx-more-title" className="pjx-more-title">
-                  Also built
-                </h2>
-                <ol className="pjx-rows pjx-rows--small">
-                  {more.map(({ p, rank }) => (
-                    <Row key={p.id} project={p} rank={rank} />
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            {filter && shown.length === 0 && (
-              <p className="pjx-empty">
-                No project uses {filter} yet.{" "}
-                <button type="button" className="link-u" onClick={() => setFilter(null)}>
-                  Show all projects
-                </button>
-              </p>
-            )}
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        /* On wide screens this pins and the cards slide sideways as you scroll
+           (see useScrollFx); elsewhere it's a plain vertical stack. */
+        <div className="hs pjx-body" data-hscroll>
+          <div className="hs-stage">
+            <ol className="hs-track" aria-label={filter ? `Projects using ${filter}` : "Projects, by priority"}>
+              {shown.map(({ p, rank }) => (
+                <li key={p.id} className="hs-card" data-fx="0.6">
+                  <ProjectCard project={p} rank={rank} />
+                </li>
+              ))}
+            </ol>
+            <div className="hs-ui container" aria-hidden="true">
+              <span className="hs-hint mono">Scroll to browse →</span>
+              <span className="hs-bar">
+                <i />
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

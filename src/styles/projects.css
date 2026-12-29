@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /projects and /projects/:slug — index (stage, spotlight, rows), sidebar, detail page, README,
+   /projects and /projects/:slug — index (stage, project cards), sidebar, detail page, README,
    screenshot carousel (.sc) and the full-screen zoom viewer (.iz).
    Ships only with the lazy Projects page.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -338,7 +338,7 @@
   cursor: pointer;
 }
 
-/* ── Index: stage, spotlight, ranked rows ───────────────────────────────── */
+/* ── Index: stage, then the project cards ───────────────────────────────── */
 
 /* The title band takes the dark stage tones in both themes (see index.css)
    and slides up under the sticky nav, like the home hero. */
@@ -439,7 +439,6 @@
 }
 
 .pjx-filter button:focus-visible,
-.pjx-row:focus-visible,
 .pjx-spot-name a:focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
@@ -521,8 +520,6 @@
 }
 
 /* The one bit of motion: edges flow while a visitor points at a project. */
-.pjx-row:hover .stackd-edge,
-.pjx-row:focus-visible .stackd-edge,
 .pjx-spot:hover .stackd-edge,
 .pjd-diagram:hover .stackd-edge {
   animation: stackd-flow 1.4s linear infinite;
@@ -566,7 +563,7 @@
   object-position: top;
 }
 
-/* ── Spotlight: the first project, given room ── */
+/* ── Project card ── */
 
 .pjx-spot {
   display: grid;
@@ -641,111 +638,21 @@
   display: none;
 }
 
-/* ── Ranked rows ── */
-
-.pjx-rows {
-  list-style: none;
-  margin: clamp(28px, 4vw, 44px) 0 0;
-  padding: 0;
-  border-top: 1px solid rgb(var(--line));
+/* On the pinned track every card is the same height, and fits the screen. */
+.hs.is-pinned.pjx-body {
+  padding-block: 0;
 }
 
-.pjx-rows > li {
-  border-bottom: 1px solid rgb(var(--line));
+.hs.is-pinned .pjx-spot {
+  height: 100%;
+  min-height: min(640px, calc(100svh - 190px));
 }
 
-.pjx-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 300px);
-  align-items: center;
-  gap: clamp(16px, 3vw, 40px);
-  padding: clamp(22px, 3vw, 34px) clamp(8px, 1.5vw, 20px);
-  border-radius: 20px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 0.3s var(--ease);
-}
-
-.pjx-row:hover {
-  background: rgb(var(--tone) / 0.06);
-}
-
-.pjx-row-n {
-  align-self: start;
-  padding-top: 10px;
-  font-size: 14px;
-  color: rgb(var(--tone));
-  font-weight: 600;
-}
-
-.pjx-row-name {
-  display: block;
-  font-size: clamp(28px, 3.4vw, 44px);
-  font-weight: 620;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  transition: color 0.2s ease;
-}
-
-.pjx-row:hover .pjx-row-name {
-  color: rgb(var(--tone));
-}
-
-.pjx-row-desc {
+.hs.is-pinned .pjx-spot-desc {
   display: -webkit-box;
-  max-width: 62ch;
-  margin: 10px 0 14px;
   overflow: hidden;
-  color: rgb(var(--ink-2));
-  font-size: 15.5px;
-  line-height: 1.55;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
-}
-
-.pjx-row-visual {
-  display: block;
-  padding: 10px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 16px;
-  background: rgb(var(--surface) / 0.7);
-  transition: border-color 0.3s ease;
-}
-
-.pjx-row-visual .pjx-window {
-  box-shadow: none;
-}
-
-.pjx-row:hover .pjx-row-visual {
-  border-color: rgb(var(--tone) / 0.5);
-}
-
-.pjx-more {
-  margin-top: clamp(48px, 7vw, 88px);
-}
-
-.pjx-more-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 620;
-  letter-spacing: -0.02em;
-}
-
-.pjx-more .pjx-rows {
-  margin-top: 16px;
-}
-
-.pjx-rows--small .pjx-row-name {
-  font-size: clamp(24px, 2.6vw, 32px);
-}
-
-.pjx-rows--small .pjx-row {
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 220px);
-}
-
-.pjx-empty {
-  padding: 48px 0;
-  color: rgb(var(--ink-2));
 }
 
 /* Detail page: the diagram where screenshots would be. */
@@ -768,32 +675,9 @@
   .pjx-spot {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .pjx-row,
-  .pjx-rows--small .pjx-row {
-    grid-template-columns: 40px minmax(0, 1fr);
-  }
-
-  .pjx-row-visual {
-    grid-column: 2;
-  }
 }
 
 @media (max-width: 560px) {
-  .pjx-row,
-  .pjx-rows--small .pjx-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .pjx-row-n {
-    padding-top: 0;
-  }
-
-  .pjx-row-visual {
-    grid-column: auto;
-  }
-
   .pjx-spot-full {
     display: none;
   }
@@ -815,10 +699,6 @@
 @media (prefers-reduced-motion: reduce) {
   .stackd-edge {
     animation: none !important;
-  }
-
-  .pjx-row {
-    transition: none;
   }
 }
 

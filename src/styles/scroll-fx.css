@@ -41,7 +41,18 @@
   transform: scale(calc(1 + var(--x, 0) * 0.35));
 }
 
-/* ── Selected work: a pinned horizontal track on wide screens ─────────── */
+/* ── Projects page: a pinned horizontal track on wide screens ─────────── */
+
+.hs {
+  /* clip (not hidden) keeps the stage's position: sticky working. */
+  overflow-x: clip;
+}
+
+.hs-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 .hs:not(.is-pinned) .hs-track {
   display: grid;
@@ -82,14 +93,6 @@
   flex: 0 0 min(1060px, 82vw);
 }
 
-.hs.is-pinned .case-cover {
-  min-height: 0;
-}
-
-.hs.is-pinned .case-figure {
-  max-height: calc(100vh - 220px);
-}
-
 .hs-ui {
   display: flex;
   align-items: center;
@@ -121,18 +124,13 @@
   opacity: calc(1 - var(--p, 0) * 3);
 }
 
-/* Pinned cards tilt very slightly as they come off the edge. */
-.fx-on .hs.is-pinned .case {
-  transition: none;
-}
-
 /* Narrow screens: cards swipe in from alternating sides as they enter. */
-.fx-on .hs:not(.is-pinned) .case {
+.fx-on .hs:not(.is-pinned) .hs-card > * {
   transform: translateX(calc((1 - var(--e, 1)) * 34%)) rotate(calc((1 - var(--e, 1)) * 4deg));
   opacity: calc(0.2 + var(--e, 1) * 0.8);
 }
 
-.fx-on .hs:not(.is-pinned) .case:nth-child(even) {
+.fx-on .hs:not(.is-pinned) .hs-card:nth-child(even) > * {
   transform: translateX(calc((1 - var(--e, 1)) * -34%)) rotate(calc((1 - var(--e, 1)) * -4deg));
 }
 
@@ -164,9 +162,7 @@
   overflow-x: clip;
 }
 
-/* Same for cards swiping in and the photo rising. clip (not hidden) keeps
-   the pinned track's position: sticky working. */
-#work,
+/* Same for the photo rising. */
 #about {
   overflow-x: clip;
 }

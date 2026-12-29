@@ -71,8 +71,8 @@ Most portfolios are a static page with the content hardcoded in JSX. This one is
   - **Command palette**: the same list offers "Try asking" questions plus Go to, Actions and Elsewhere shortcuts, filtered as you type. Arrow keys move and Enter runs.
   - **Hero console**: the same conversation, in the hero.
 - **Opening**: a once-per-session preloader. The ghost sits in an amethyst orb over a 24-chunk meter, then the screen collapses into the corner where the ghost lives.
-- **Scroll motion**: scroll-linked animation driven by `data-fx*` attributes (`useScrollFx`). Projects ride a pinned horizontal track on wide screens. A custom scroll rail replaces the browser scrollbar. With reduced motion everything stays still.
-- **Selected work**: "Systems I've shipped" shows the first four active projects from `/api/projects`, in the API's order. Each card uses the project's name, description, technologies, image, and GitHub and demo links. Projects without an image get a monogram cover. Any remaining projects are listed under "More projects".
+- **Scroll motion**: scroll-linked animation driven by `data-fx*` attributes (`useScrollFx`). On `/projects`, the projects ride a pinned horizontal track on wide screens, highest priority first. A custom scroll rail replaces the browser scrollbar. With reduced motion everything stays still.
+- **Projects**: `/projects` shows every active project from `/api/projects` as a card, ordered by `priority` (1 first). The first four are marked as featured. Projects without a screenshot get a diagram of their stack.
 - **Toolbox**: skills from `/api/technical-skills`, grouped by `skill_type`. A skill's optional `sub_tech` list shows on its chip, for example `Google Cloud │ BigQuery · Dataproc · Vertex AI +3`. Hover, focus or tap opens a card with the description and every sub-technology.
 - **About**: the ghost logo as a portrait panel. Its eyes track the cursor, and clicking it opens the AI menu.
 - **Brand & meta**: the ghost logo in `public/` (SVG favicon, PNG and Apple touch icons, maskable PWA icons, web manifest), a 1200×630 Open Graph card, and JSON-LD `Person` data.
