@@ -12,7 +12,7 @@ import { useEffect } from "react";
  *                     the way up; --e is the same, eased.
  *   data-fx-out       Exit progress. --x goes 0 → 1 as the element scrolls
  *                     off the top (used for the hero).
- *   data-hscroll      A pinned horizontal track (see .hs in site.css). On wide,
+ *   data-hscroll      A pinned horizontal track (see .hs in scroll-fx.css). On wide,
  *                     tall-enough screens the section is made as tall as its
  *                     overflow, its stage sticks, and vertical scroll slides
  *                     the track sideways; --p drives the progress bar.
@@ -121,6 +121,21 @@ export const useScrollFx = () => {
       schedule();
     };
 
+    // Tabbing to a card that's off to the side: scroll the page to where the
+    // track shows it, and undo the browser's own sideways scroll of the stage.
+    const onFocus = (e: FocusEvent) => {
+      const target = e.target as HTMLElement;
+      const hs = target.closest<HTMLElement>("[data-hscroll].is-pinned");
+      const track = hs?.querySelector<HTMLElement>(".hs-track");
+      const card = target.closest<HTMLElement>(".hs-card");
+      if (!hs || !track || !card || !target.matches(":focus-visible")) return;
+      if (track.parentElement) track.parentElement.scrollLeft = 0;
+      const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      const centred = offset - (window.innerWidth - card.offsetWidth) / 2;
+      const x = Math.min(Math.max(centred, 0), Number(hs.dataset.distance) || 0);
+      window.scrollTo({ top: hs.getBoundingClientRect().top + window.scrollY + x, behavior: "instant" });
+    };
+
     // Sections render (and grow) as API data arrives; re-collect then.
     let mutateTimer: ReturnType<typeof setTimeout> | undefined;
     const mo = new MutationObserver(() => {
@@ -136,6 +151,7 @@ export const useScrollFx = () => {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", onResize);
+    document.addEventListener("focusin", onFocus);
     wide.addEventListener("change", onResize);
     // Images and fonts change track widths after first paint.
     window.addEventListener("load", onResize);
@@ -146,6 +162,7 @@ export const useScrollFx = () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("focusin", onFocus);
       wide.removeEventListener("change", onResize);
       window.removeEventListener("load", onResize);
       root.classList.remove("fx-on");
